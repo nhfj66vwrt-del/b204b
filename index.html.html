@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bell 204B 限定変更 試験対策（全100問）</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .panel {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+    }
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+    }
+    .fade-in {
+      animation: fadeIn 0.18s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-[#0b1120]/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="app.showView('home')" class="flex items-center gap-3 text-left min-w-0 group">
+          <div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/40 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="2" y1="6" x2="22" y2="6"></line>
+              <line x1="12" y1="6" x2="12" y2="11"></line>
+              <path d="M5 14c0-2 3-3 7-3s7 1 7 3-2 4-7 4-7-2-7-4z"></path>
+              <path d="M7 18l-1 3m11-3l1 3M4 21h16"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-slate-100 group-hover:text-amber-300 transition truncate">
+              Bell 204B 限定変更 試験対策<span class="text-amber-400 font-mono text-xs sm:text-sm ml-1.5">（全100問）</span>
+            </h1>
+            <p class="text-[11px] text-slate-400 truncate">富士ベル式204B・口述試験＆4択演習コックピットマニュアル</p>
+          </div>
+        </button>
+
+        <!-- Primary Nav Tabs -->
+        <nav class="hidden md:flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 shrink-0">
+          <button data-nav="home" onclick="app.showView('home')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">設定・ホーム</button>
+          <button data-nav="browse" onclick="app.showView('browse')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">問題一覧・検索</button>
+          <button data-nav="manage" onclick="app.showView('manage')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">追加・管理</button>
+        </nav>
+      </div>
+
+      <!-- Mobile Nav Tabs -->
+      <nav class="grid grid-cols-3 md:hidden gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <button data-nav="home" onclick="app.showView('home')" class="nav-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition">ホーム</button>
+        <button data-nav="browse" onclick="app.showView('browse')" class="nav-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition">一覧・検索</button>
+        <button data-nav="manage" onclick="app.showView('manage')" class="nav-btn px-2 py-1.5 rounded-lg text-[11px] font-bold transition">追加・管理</button>
+      </nav>
+
+      <!-- Live Progress Summary Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[11px] sm:text-xs font-mono pt-0.5">
+        <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
+          <span class="text-slate-400">総問題数 <strong id="hdr-total" class="text-slate-100">100</strong></span>
+          <span class="text-slate-400">解答済 <strong id="hdr-answered" class="text-sky-400">0</strong></span>
+          <span class="text-slate-400">正解率 <strong id="hdr-acc" class="text-emerald-400">--%</strong></span>
+          <span class="text-slate-400">要復習 <strong id="hdr-review" class="text-amber-400">0</strong></span>
+        </div>
+        <div class="flex items-center gap-2 min-w-[140px] flex-1 sm:flex-none sm:w-44">
+          <span class="text-[10px] text-slate-400 shrink-0">習熟</span>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="hdr-mastery-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="hdr-mastery-pct" class="text-[10px] text-slate-300 w-8 text-right">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-amber-500/70 text-amber-200 text-xs sm:text-sm font-medium shadow-2xl shadow-black/70"></div>
+
+  <!-- Confirm Modal (alert/confirm 不使用) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <h3 id="confirm-title" class="text-sm font-bold text-slate-100">確認</h3>
+      <p id="confirm-message" class="text-xs text-slate-300 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="app.closeConfirm()" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200">キャンセル</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold text-white">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-16">
+
+    <!-- ================= VIEW: HOME / SETTINGS ================= -->
+    <section id="view-home" class="space-y-5 fade-in">
+
+      <!-- Mode Selector -->
+      <div class="panel rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-100 flex items-center gap-2">
+              <span class="w-1.5 h-4 bg-amber-400 rounded-full"></span>
+              出題モード
+            </h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">4択クイズで知識確認、口述カードで説明力を鍛えます。</p>
+          </div>
+          <div class="grid grid-cols-2 bg-slate-950 p-1 rounded-xl border border-slate-800 w-full sm:w-auto">
+            <button id="mode-btn-quiz" onclick="app.setMode('quiz')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition">4択クイズモード</button>
+            <button id="mode-btn-card" onclick="app.setMode('card')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition">口述カードモード</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="space-y-2 pt-2 border-t border-slate-800">
+          <div class="text-xs font-bold text-slate-300 flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-sky-400 rounded-full"></span>
+            カテゴリ選択
+          </div>
+          <div id="home-cat-chips" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Session Length & Shuffles -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-800">
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-300">出題数</div>
+            <div id="home-len-btns" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-300">シャッフル設定</div>
+            <div class="flex flex-wrap gap-2">
+              <button id="toggle-shuffle-q" onclick="app.toggleSetting('shuffleQuestions')" class="px-3 py-2 rounded-lg border text-xs font-bold transition flex items-center gap-2"></button>
+              <button id="toggle-shuffle-opt" onclick="app.toggleSetting('shuffleOptions')" class="px-3 py-2 rounded-lg border text-xs font-bold transition flex items-center gap-2"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <div class="pt-2">
+          <button onclick="app.startSession()" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-bold text-sm sm:text-base transition shadow-lg shadow-amber-500/15 flex items-center justify-center gap-2">
+            <span>セッション開始</span>
+            <span id="start-btn-count" class="font-mono text-xs bg-slate-950/20 px-2 py-0.5 rounded">0問</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Quick Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="home-cat-cards"></div>
+
+      <!-- Technical Disclaimer -->
+      <div class="text-[11px] text-slate-500 leading-relaxed px-1 pt-1">
+        ※ 本アプリの数値・限界事項・法規内容は口述試験の学習支援用です。実際の運航・審査では必ず最新版の飛行規程（AFM）、運用限界等指定書、耐空性審査要領および整備マニュアルを確認してください。
+      </div>
+    </section>
+
+    <!-- ================= VIEW: SESSION (QUIZ / CARD) ================= -->
+    <section id="view-session" class="hidden space-y-4 fade-in">
+      <!-- Top Status Row -->
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="app.showView('home')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          中断して戻る
+        </button>
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <span id="ses-mode-badge" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-amber-300 font-bold">QUIZ</span>
+          <span id="ses-counter" class="text-slate-100 font-bold">Q 01 / 20</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+        <div id="ses-progress" class="h-full bg-gradient-to-r from-sky-400 to-amber-400 transition-all duration-300" style="width: 5%"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="card rounded-2xl p-5 sm:p-7 space-y-5 shadow-2xl shadow-black/40">
+        <!-- Badges + Review Flag -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-id-badge" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-600 text-slate-200">ID 001</span>
+            <span id="q-cat-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/40 text-sky-300">カテゴリ</span>
+            <span id="q-tag-badge" class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-300">タグ</span>
+          </div>
+          <button id="q-review-btn" onclick="app.toggleCurrentReview()" class="px-2.5 py-1 rounded-lg border text-xs font-bold transition flex items-center gap-1.5"></button>
+        </div>
+
+        <!-- Question Text -->
+        <h2 id="q-text" class="text-base sm:text-lg font-bold text-slate-100 leading-relaxed"></h2>
+
+        <!-- Quiz Choices Area -->
+        <div id="ses-quiz-area" class="space-y-2.5 pt-1"></div>
+        <div id="ses-quiz-hint" class="text-[11px] text-slate-400 font-mono hidden sm:block">
+          キーボード: <kbd class="px-1.5 py-0.5 bg-slate-900 border border-slate-700 rounded">1</kbd>〜<kbd class="px-1.5 py-0.5 bg-slate-900 border border-slate-700 rounded">4</kbd> で解答 / <kbd class="px-1.5 py-0.5 bg-slate-900 border border-slate-700 rounded">Enter</kbd> で次へ
+        </div>
+
+        <!-- Card Flip Prompt Area -->
+        <div id="ses-card-prompt" class="hidden pt-2">
+          <button onclick="app.revealCard()" class="w-full py-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
+            <span>模範解答・解説を表示</span>
+            <span class="hidden sm:inline font-mono text-[11px] bg-slate-950/20 px-1.5 py-0.5 rounded">Space</span>
+          </button>
+        </div>
+
+        <!-- Explanation / Feedback Area -->
+        <div id="ses-explain-area" class="hidden pt-4 border-t border-slate-700 space-y-4 fade-in">
+          <div id="ses-feedback" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+
+          <div class="bg-[#0b1120] rounded-xl p-4 border border-slate-700 space-y-2.5">
+            <div class="text-[11px] font-mono text-amber-400 font-bold tracking-wider uppercase">MODEL ANSWER / 正解・模範解答</div>
+            <div id="exp-correct-text" class="text-sm sm:text-base font-bold text-emerald-300 leading-relaxed"></div>
+            <div class="text-[11px] font-mono text-sky-400 font-bold tracking-wider uppercase pt-1">ORAL EXAM EXPLANATION / 口述解説</div>
+            <div id="exp-detail-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line"></div>
+          </div>
+
+          <!-- Next Button (Quiz) -->
+          <div id="ses-next-wrap" class="flex justify-end">
+            <button onclick="app.nextQuestion()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
+              <span id="ses-next-label">次の問題へ</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Self Evaluation Buttons (Card) -->
+          <div id="ses-card-rate" class="hidden grid grid-cols-2 gap-3">
+            <button onclick="app.rateCard(false)" class="py-3.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-500/60 text-red-300 font-bold text-sm transition">
+              要復習（NG）
+            </button>
+            <button onclick="app.rateCard(true)" class="py-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/60 text-emerald-300 font-bold text-sm transition">
+              完璧（OK）
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: RESULT ================= -->
+    <section id="view-result" class="hidden fade-in">
+      <div class="card rounded-2xl p-6 sm:p-8 text-center space-y-6">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center">
+          <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-slate-100">セッション完了</h2>
+          <p id="res-subtitle" class="text-xs text-slate-400 mt-1"></p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto font-mono">
+          <div class="bg-[#0b1120] rounded-xl p-3 border border-slate-700">
+            <div class="text-[10px] text-slate-400">SCORE</div>
+            <div id="res-score" class="text-xl font-bold text-amber-400 mt-1">0/0</div>
+          </div>
+          <div class="bg-[#0b1120] rounded-xl p-3 border border-slate-700">
+            <div class="text-[10px] text-slate-400">RATE</div>
+            <div id="res-rate" class="text-xl font-bold text-sky-400 mt-1">0%</div>
+          </div>
+          <div class="bg-[#0b1120] rounded-xl p-3 border border-slate-700">
+            <div class="text-[10px] text-slate-400">MISSED</div>
+            <div id="res-missed" class="text-xl font-bold text-red-400 mt-1">0</div>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <button onclick="app.showView('home')" class="px-6 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold text-sm transition">
+            ホームへ戻る
+          </button>
+          <button id="res-retry-missed-btn" onclick="app.retryMissed()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+            間違えた問題だけ再挑戦
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: BROWSE & SEARCH ================= -->
+    <section id="view-browse" class="hidden space-y-4 fade-in">
+      <div class="panel rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="browse-search" oninput="app.renderBrowse()" type="text" placeholder="キーワード検索（例：マストバンピング, T53, TB, 油圧, スタビライザー）" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400">
+          <select id="browse-cat" onchange="app.renderBrowse()" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-sky-400">
+            <option value="all">すべてのカテゴリ</option>
+            <option value="ローター空力・特性">ローター空力・特性</option>
+            <option value="エンジン・動力">エンジン・動力</option>
+            <option value="システム・機体">システム・機体</option>
+            <option value="非常操作・限界事項">非常操作・限界事項</option>
+            <option value="法規・耐空性分類">法規・耐空性分類</option>
+          </select>
+          <select id="browse-status" onchange="app.renderBrowse()" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-sky-400">
+            <option value="all">全ステータス</option>
+            <option value="review">要復習のみ</option>
+            <option value="custom">自作問題のみ</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>該当: <strong id="browse-count" class="font-mono text-sky-400">0</strong> 問</span>
+          <button onclick="document.getElementById('browse-search').value='';document.getElementById('browse-cat').value='all';document.getElementById('browse-status').value='all';app.renderBrowse();" class="text-slate-400 hover:text-slate-200 underline">フィルタをクリア</button>
+        </div>
+      </div>
+
+      <div id="browse-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ================= VIEW: ADD & MANAGE ================= -->
+    <section id="view-manage" class="hidden space-y-5 fade-in">
+      <!-- Add / Edit Form -->
+      <div class="panel rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="form-heading" class="text-sm sm:text-base font-bold text-slate-100 flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-sky-400 rounded-full"></span>
+            自作問題を追加
+          </h2>
+          <button id="form-cancel-edit" onclick="app.cancelEdit()" class="hidden text-xs text-amber-400 hover:underline">編集をキャンセル</button>
+        </div>
+
+        <form id="custom-form" onsubmit="app.saveCustomQuestion(event)" class="space-y-3.5">
+          <input type="hidden" id="cf-edit-id" value="">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">カテゴリ</label>
+              <select id="cf-cat" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100">
+                <option value="ローター空力・特性">ローター空力・特性</option>
+                <option value="エンジン・動力">エンジン・動力</option>
+                <option value="システム・機体">システム・機体</option>
+                <option value="非常操作・限界事項">非常操作・限界事項</option>
+                <option value="法規・耐空性分類">法規・耐空性分類</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">タグ（任意）</label>
+              <input id="cf-tag" type="text" placeholder="例: 自作, 限界, AFM" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">問題文</label>
+            <textarea id="cf-q" required rows="2" placeholder="問題文を入力..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100"></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-300">選択肢（正解のラジオボタンを選択）</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex items-center gap-2"><input type="radio" name="cfCorrect" value="0" checked class="accent-amber-500 w-4 h-4"><input id="cf-c0" required type="text" placeholder="選択肢 1" class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100"></div>
+              <div class="flex items-center gap-2"><input type="radio" name="cfCorrect" value="1" class="accent-amber-500 w-4 h-4"><input id="cf-c1" required type="text" placeholder="選択肢 2" class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100"></div>
+              <div class="flex items-center gap-2"><input type="radio" name="cfCorrect" value="2" class="accent-amber-500 w-4 h-4"><input id="cf-c2" required type="text" placeholder="選択肢 3" class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100"></div>
+              <div class="flex items-center gap-2"><input type="radio" name="cfCorrect" value="3" class="accent-amber-500 w-4 h-4"><input id="cf-c3" required type="text" placeholder="選択肢 4" class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100"></div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">口述解説・根拠メモ</label>
+            <textarea id="cf-explain" required rows="2" placeholder="解説を入力..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100"></textarea>
+          </div>
+
+          <button type="submit" id="cf-submit-btn" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">
+            問題を保存
+          </button>
+        </form>
+      </div>
+
+      <!-- Custom Question List -->
+      <div class="panel rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-slate-100">登録済みの自作問題（<span id="custom-count">0</span>問）</h3>
+        <div id="custom-list" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Backup & Reset -->
+      <div class="panel rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-slate-100">データ管理・バックアップ</h3>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="app.exportJSON()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-sky-300">JSONエクスポート</button>
+          <label class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-emerald-300 cursor-pointer">
+            JSONインポート
+            <input type="file" accept=".json" onchange="app.importJSON(event)" class="hidden">
+          </label>
+          <button onclick="app.askResetReviews()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-xs font-bold text-amber-300">要復習マークのみ消去</button>
+          <button onclick="app.askResetProgress()" class="px-4 py-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-xs font-bold text-red-300">学習履歴をリセット</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 内蔵問題データ：全100問（各カテゴリ20問 × 5カテゴリ）
+    // =========================================================================
+    const CATEGORIES = [
+      'ローター空力・特性',
+      'エンジン・動力',
+      'システム・機体',
+      '非常操作・限界事項',
+      '法規・耐空性分類'
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      // ==================== Category 1: ローター空力・特性 (IDs 1-20) ====================
+      {
+        id: 1, category: 'ローター空力・特性', tag: '構造',
+        q: '富士ベル204Bに採用される2枚ブレード半剛性（シーソー型）ローターの特徴はどれか。',
+        choices: ['中央にフラッピングヒンジ（シーソー機構）を持ち、リードラグヒンジを持たない', '3枚以上の全関節型である', 'リードラグダンパーが必須である', '無関節リジッド構造である'],
+        answer: 0,
+        explain: 'シーソー型はハブ中央のティータリングヒンジで左右一体にフラッピングし、リードラグヒンジを持たないため構造がシンプル。'
+      },
+      {
+        id: 2, category: 'ローター空力・特性', tag: '空力',
+        q: 'シーソー型ローターにおける操縦モーメント（ロール・ピッチ）の主な発生源はどれか。',
+        choices: ['強力なハブモーメント', 'スラストモーメント（ローター推力ベクトルの傾きとマスト長によるモーメント）', 'スタビライザーバーの直接揚力', 'スキッドからの反力'],
+        answer: 1,
+        explain: '中央ヒンジが曲げモーメントを逃がすためハブモーメントは極めて小さく、主に推力ベクトル傾斜によるスラストモーメントで操縦する。'
+      },
+      {
+        id: 3, category: 'ローター空力・特性', tag: '危険',
+        q: 'マストバンピング（Mast Bumping）が最も発生しやすい状態はどれか。',
+        choices: ['高G旋回中にコレクティブを上げたとき', 'ホバリング時の向かい風離陸', '低G（負G・無重力に近い）状態で急激または過大な横サイクリック操作を行ったとき', '巡航速度でラダーを踏んだとき'],
+        answer: 2,
+        explain: 'ローター推力（スラスト）が低下すると推力モーメントが効かず、過大なフラッピング角度によりローターハブの静的ストップがマストに激突する。'
+      },
+      {
+        id: 4, category: 'ローター空力・特性', tag: '空力',
+        q: '低G状態において204Bのようなシーソー型ローターで「右ロール」が起きやすい主な原因はどれか。',
+        choices: ['主ローターが上から見て時計回りのため', '右スキッドが重いため', 'エンジンが右側に搭載されているため', 'テイルローター推力作用線が重心より上方にあり、ローター推力低下時に右ロールモーメントが顕在化するため'],
+        answer: 3,
+        explain: '通常は主ローター推力が横モーメントに勝るが、低Gでスラストが抜けるとテイルローター推力による右ロールが発生しやすく、反射的な左サイクリックが危険になる。'
+      },
+      {
+        id: 5, category: 'ローター空力・特性', tag: '安定',
+        q: 'ベル式スタビライザーバー（フライバー）の主な役割はどれか。',
+        choices: ['ジャイロ効果とダンパーにより機体の角速度を検知し、サイクリックピッチに自動減衰入力を与えること', '主ローター回転数を一定に保つ', 'テイルローター推力を増幅する', '燃料圧力を自動調整する'],
+        answer: 0,
+        explain: '機体姿勢の急変に対する角速度を減衰させ、パイロットの操縦負荷を低減し動的安定性を高める機械式SASのような役割を持つ。'
+      },
+      {
+        id: 6, category: 'ローター空力・特性', tag: '空力',
+        q: 'スタビライザーバーのピッチ入力とブレード反応の位相関係はどれか。',
+        choices: ['位相差は0度で即時反応する', 'ジャイロプリセッションにより約90度遅れて最大変位が生じるため、リンク機構はその位相差を考慮して配置される', '180度反対に作用する', '45度先行して作用する'],
+        answer: 1,
+        explain: '回転体にモーメントを与えると回転方向に90度進んだ位置で最大変位が現れる特性を利用し、適正な減衰モーメントを主ブレードに伝える。'
+      },
+      {
+        id: 7, category: 'ローター空力・特性', tag: '系統',
+        q: 'スタビライザーバーのオイル（粘性）ダンパーが正常に機能しない場合に懸念される現象はどれか。',
+        choices: ['必ずエンジンが停止する', '油圧システムが即時全喪失する', '減衰不足ならハンチング・振動、固着・過減衰なら操縦入力への追従悪化や不要な抵抗が発生する', 'テイルローターが逆回転する'],
+        answer: 2,
+        explain: '機体とバー間の相対角速度に適切な粘性抵抗を与えることで安定効果を生むため、オイル漏れや固着は操縦性に直結する。'
+      },
+      {
+        id: 8, category: 'ローター空力・特性', tag: '空力',
+        q: '機体のロール・ピッチ運動におけるクロスカップリングとスタビライザーバー・慣性力の関係として適切なのはどれか。',
+        choices: ['慣性力は無視でき一切影響しない', 'バーは主ローターの回転数のみを参照する', 'クロスカップリングは地上でのみ発生する', '機体回転に追従遅れを生じるバーの慣性力が位相差を含めブレードピッチに働き、連成減衰や応答特性に影響する'],
+        answer: 3,
+        explain: '回転するスタビライザーバーの慣性とダンパー減衰のバランスが、操縦入力後の過渡応答やロール・ピッチ間の連成特性を決定づける。'
+      },
+      {
+        id: 9, category: 'ローター空力・特性', tag: 'UH-1比較',
+        q: '204Bと後継のUH-1系（派生型含む）を比較する際、ローター・操縦特性で口述試験上意識すべき点はどれか。',
+        choices: ['基本のシーソー型＋スタビライザーバー構成を踏まえつつ、機体重量・重心・ブレード特性・出力差や油圧・制御系の世代差による応答性を整理すること', '204Bのみ4枚ブレード無関節型である', 'UH-1系は二重反転式である', '両機とも飛行規程限界が完全同一である'],
+        answer: 0,
+        explain: '同系統の設計思想を持つが、各型の重量増加・ブレード弦長やエンジン/システム差によって操縦感・性能余裕が異なる。'
+      },
+      {
+        id: 10, category: 'ローター空力・特性', tag: '構造',
+        q: 'アンダースラング（Underslung）ローターハブを採用する最大の目的はどれか。',
+        choices: ['機体全高を高く見せるため', 'フラッピング軸をブレード重心線上に近づけ、コリオリの力によるブレード面内応力を軽減するため', 'ダウンウォッシュをゼロにするため', '燃費を半分にするため'],
+        answer: 1,
+        explain: '羽ばたき時に重心回転半径が変化して発生するコリオリの力を最小化し、リードラグヒンジなしで運用可能にしている。'
+      },
+      {
+        id: 11, category: 'ローター空力・特性', tag: '安全',
+        q: '2枚ブレード半剛性ローターにおいて、原則として地上共振（Ground Resonance）が発生しない理由はどれか。',
+        choices: ['スキッド式は決して振動しないから', 'エンジンがターボシャフト式だから', 'リードラグヒンジを持たず、ブレード個別の重心移動による不釣合振動モードが形成されないため', '回転方向が反時計回りだから'],
+        answer: 2,
+        explain: '地上共振は全関節型等のリードラグ運動に伴うローター合成重心の偏心と脚部固有振動の共振現象であり、半剛性2枚ブレードでは原則生じない。'
+      },
+      {
+        id: 12, category: 'ローター空力・特性', tag: '空力',
+        q: 'コーニング角（Coning Angle）の大きさを決定する2つの力の釣り合いはどれか。',
+        choices: ['推力と抗力', '重力とコリオリ力', 'トルクと慣性モーメント', '遠心力と揚力'],
+        answer: 3,
+        explain: '主ローター回転数（NR）が過度に低下すると遠心力が弱まりコーニング角が過大となって回復不能に陥る恐れがある。'
+      },
+      {
+        id: 13, category: 'ローター空力・特性', tag: '空力',
+        q: '前進飛行中の揚力の不対称（Dissymmetry of Lift）をシーソー型ローターはどう解消しているか。',
+        choices: ['前進側ブレードがフラップアップ（実効迎角減）、後退側がフラップダウン（実効迎角増）する運動で平均化する', 'スロットルを1回転ごとに増減させる', 'テイルローターで打ち消す', 'スキッド角度を変える'],
+        answer: 0,
+        explain: '回転ブレードのフラッピングに伴う相対風角度の変化を利用し、左右ローターディスクの揚力を均衡させている。'
+      },
+      {
+        id: 14, category: 'ローター空力・特性', tag: '危険',
+        q: 'ボルテックスリングステート（VRS）の3つの発生条件として正しい組み合わせはどれか。',
+        choices: ['高前進速度・上昇中・低出力', '低前進速度・大きな降下率・パワー適用中', 'ホバリング・接地状態・アイドル', '高速急旋回・高高度・オートローテーション'],
+        answer: 1,
+        explain: '自機のダウンウォッシュに巻き込まれる状態であり、コレクティブを引くだけでは悪化する。前進（または横移動）で渦から脱出し出力回復する。'
+      },
+      {
+        id: 15, category: 'ローター空力・特性', tag: '危険',
+        q: '反時計回り主ローター機で後退ブレードの失速（Retreating Blade Stall）が発生したときの典型的な機体挙動はどれか。',
+        choices: ['機首下げと右ロール', 'ヨーのみ発生', '振動増大とともに機首上げ（ピッチアップ）と左ロールが発生する', '無振動で垂直上昇'],
+        answer: 2,
+        explain: '左側後退ブレードで失速が起き、90度遅れのジャイロプリセッションにより後方（機首上げ）へ顕在化する。回復はコレクティブ下・減速・バンク減少・NR維持。'
+      },
+      {
+        id: 16, category: 'ローター空力・特性', tag: '空力',
+        q: '転移揚力（ETL）が発生し始める代表的な速度帯と機体傾向はどれか。',
+        choices: ['約80ノット付近で機首下げとなる', '5ノット未満で揚力が急減する', '120ノット以上で発生する', '約16〜24ノット付近で揚力が増大し、フラッピングバックによる機首上げ（および横流効果による右ロール）傾向を示す'],
+        answer: 3,
+        explain: 'ホバリングの渦を抜け清浄な空気がローターに入ることで誘導抗力が減り揚力効率が高まる。'
+      },
+      {
+        id: 17, category: 'ローター空力・特性', tag: '空力',
+        q: '地上効果（IGE）が有効に働く高度の一般的な目安はどれか。',
+        choices: ['スキッド接地付近からローター直径の約1倍（約1D）程度まで', 'ローター直径の10倍まで', '高度500ft以上', '地上50cm未満のみ'],
+        answer: 0,
+        explain: '地面でダウンウォッシュが妨げられ誘導抗力が低下するため、同じパワーでもOGEより大きな重量をホバリングできる。'
+      },
+      {
+        id: 18, category: 'ローター空力・特性', tag: '空力',
+        q: 'ホバリング時に機体がわずかに右へ傾いたり右へ流れたりする「トランスレーショナル傾向」の主因はどれか。',
+        choices: ['左右タンク容量が2倍違うため', '左向きのトルク反力を打ち消すため、テイルローターが右向きの推力を発生しているため', 'エンジン排気が左から出るため', 'ピトー管が右にあるため'],
+        answer: 1,
+        explain: 'テイルローター推力に拮抗させるため、ローターディスクをわずかに左に傾けてホバリングし、機体姿勢はやや右下がりになる。'
+      },
+      {
+        id: 19, category: 'ローター空力・特性', tag: '構造',
+        q: 'テイルローターに設けられるΔ3（デルタ3）ヒンジの空力的効果はどれか。',
+        choices: ['推力を2倍に増やす', '氷結を自動融解する', 'ブレードがフラップアップするとピッチ角が減少する幾何構造により、フラッピング量を自動抑制・安定化する', 'エンジン再始動を助ける'],
+        answer: 2,
+        explain: '突風や横滑りによる過大なフラッピングを抑え、振動軽減と構造保護に寄与する。'
+      },
+      {
+        id: 20, category: 'ローター空力・特性', tag: '操縦',
+        q: 'マストバンピングの兆候（低G・予期せぬ右ロール等）を感じた際、最初に取るべき適切な操作はどれか。',
+        choices: ['瞬時に左フルサイクリックを打つ', 'コレクティブを最上部まで引き上げる', 'エンジンを緊急停止する', '横サイクリック（特に左）を急操作せず、穏やかにサイクリックを後方へ引いてローター荷重（G）を回復させる'],
+        answer: 3,
+        explain: 'Gが回復すれば推力ベクトルと操縦モーメントが再び有効になるため、低Gのまま横サイクリックを入れることが最も危険。'
+      },
+
+      // ==================== Category 2: エンジン・動力 (IDs 21-40) ====================
+      {
+        id: 21, category: 'エンジン・動力', tag: '基本',
+        q: '富士ベル204B系に搭載されるT53系エンジンの基本形式はどれか。',
+        choices: ['フリータービン式ターボシャフトエンジン', '2軸プロペラ固定式', '単軸ピストンエンジン', 'ファンバイパスジェット'],
+        answer: 0,
+        explain: 'ガスジェネレータ（N1）軸とパワータービン（N2）軸が機械的に独立し、燃焼ガス流でN2を駆動する。'
+      },
+      {
+        id: 22, category: 'エンジン・動力', tag: '利点',
+        q: 'フリータービン構造がヘリコプターに特に適している理由はどれか。',
+        choices: ['燃料を全く使わず飛行できるから', '始動負荷が小さく、出力軸をローターと独立に制御しやすいうえオートローテーション時の切り離しが容易だから', '圧縮機が不要だから', '潤滑油なしで稼働するから'],
+        answer: 1,
+        explain: 'スターターはN1系のみを回せば良く、飛行中もN1とN2/NRを柔軟に協調制御できる。'
+      },
+      {
+        id: 23, category: 'エンジン・動力', tag: '構造',
+        q: 'T53系エンジンの圧縮機構成として正しいものはどれか。',
+        choices: ['単段軸流のみ', '往復ピストン圧縮式', '多段軸流圧縮機＋単段遠心圧縮機のハイブリッド構成', '3段遠心圧縮機のみ'],
+        answer: 2,
+        explain: '前段で大量の空気を取り込む軸流部と、後段で高圧圧縮して外径方向へ送る遠心部を組み合わせコンパクトかつ高圧力比を実現している。'
+      },
+      {
+        id: 24, category: 'エンジン・動力', tag: '構造',
+        q: 'T53系に採用される逆流アニュラー型燃焼器の主な利点はどれか。',
+        choices: ['排ガス温度をゼロにできる', '逆噴射のみでブレーキになる', 'スパークプラグが10本必要', 'エンジン全長を短縮でき、燃焼室の温度分布均一化・整備性向上が図れること'],
+        answer: 3,
+        explain: '空気流を折り返して燃焼・タービン側へ導くことで短尺設計になり、ヘリコプター胴体上部に収まりやすい。'
+      },
+      {
+        id: 25, category: 'エンジン・動力', tag: '比較',
+        q: 'T53-K-703 / T53-L-703と旧型T53系（11A/13B等）を学ぶ際、限定変更口述試験で最も重要な視点はどれか。',
+        choices: ['各型の出力特性・N1/N2ガバナー制御構成・限界値・計器表示の違いを当該機種の飛行規程に基づき明確に区別すること', 'すべてのT53は限界値が完全同一と暗記する', '燃料種別がガソリンとジェットで異なる', '回転方向がすべて逆'],
+        answer: 0,
+        explain: '派生型により制御系統や定格・限界値が異なるため、混同を避けて搭乗機の飛行規程・マニュアル値を基準に把握する必要がある。'
+      },
+      {
+        id: 26, category: 'エンジン・動力', tag: '計測',
+        q: 'エンジン回転計におけるN1とN2の定義として正しい組み合わせはどれか。',
+        choices: ['N1が主ローター、N2がテイルローター', 'N1はガスジェネレータ（コンプレッサー駆動軸）、N2はパワータービン（出力駆動軸）の回転数', 'N1がオイルポンプ、N2が燃料ポンプ', 'N1が高度計、N2が速度計'],
+        answer: 1,
+        explain: 'N1はエンジン出力エネルギーの源、N2はトランスミッションを介し主ローター（NR）に直結する回転数を表す。'
+      },
+      {
+        id: 27, category: 'エンジン・動力', tag: '制御',
+        q: '燃料コントロールユニット（FCU）の主要機能はどれか。',
+        choices: ['機体の姿勢を水平に保つ', '発電機電圧を28Vに保つ', 'スロットル/ガバナー要求と吸気条件・N1・吐出圧等から燃料流量を計量し、過熱やサージを防ぎつつ応答を制御する', '油圧サーボを冷却する'],
+        answer: 2,
+        explain: '加減速時の過剰・不足燃料供給を抑えるスケジュール制御と、N2ガバナーとの連携制御を担う。'
+      },
+      {
+        id: 28, category: 'エンジン・動力', tag: '制御',
+        q: 'ドループコンペンセータ（Droop Compensator）が設けられている目的はどれか。',
+        choices: ['燃料タンクの水を抜くため', 'オイル粘度を上げるため', 'EGT計を明るくするため', 'コレクティブ操作に連動してガバナー設定を先行補正し、負荷急変時のN2/NR回転数低下（ドループ）を抑制するため'],
+        answer: 3,
+        explain: 'コレクティブを引き上げると負荷が増えるため、機械リンクで先行的に出力を増加させてNR変動を小さく抑える。'
+      },
+      {
+        id: 29, category: 'エンジン・動力', tag: '制御',
+        q: '可変ブリードバンド（ブリードバルブ）やIGVの主な役割はどれか。',
+        choices: ['低・中N1域で圧縮機内の過剰空気を抽気または流入角調整し、コンプレッサーストール（サージ）を防止すること', '室内暖房専用である', '出力を常時2倍にする', '始動時だけ燃料を捨てる'],
+        answer: 0,
+        explain: '設計回転数より低い領域では後段の飲み込み容量が不足しやすいため、抽気によりサージ余裕を確保する。'
+      },
+      {
+        id: 30, category: 'エンジン・動力', tag: '異常',
+        q: 'エンジン始動時にEGT（排気ガス温度）が異常急上昇し限界を超える「ホットスタート」の主因・対処はどれか。',
+        choices: ['そのままフルスロットルで吹き切る', '過濃燃料や回転不足（バッテリー低下等）による過熱であり、直ちに燃料遮断し必要に応じてドライモータリングを行う', 'コレクティブを一気に引き上げる', 'ピトーヒートをONにする'],
+        answer: 1,
+        explain: 'タービン翼損傷を防ぐため、限界到達または急上昇傾向を確認したら即座にカットオフする。'
+      },
+      {
+        id: 31, category: 'エンジン・動力', tag: '異常',
+        q: '始動時のハングスタート（Hung Start）の特徴として正しいものはどれか。',
+        choices: ['N1が120%まで一気に暴走する', '着火せず冷間回転のみ続く', '着火はするもののN1が地上アイドル回転数まで加速せず途中で停滞し、EGTが高めになりやすい', '必ず主ローターが逆回転する'],
+        answer: 2,
+        explain: '燃料供給不足、スターター出力不足、圧縮機汚れ、吸排気閉塞などが原因となり得る。'
+      },
+      {
+        id: 32, category: 'エンジン・動力', tag: '異常',
+        q: 'コンプレッサーストール（サージ）発生時の典型的な兆候はどれか。',
+        choices: ['無音で高度が急上昇する', 'オイル圧力が急上昇する', '計器盤が暗くなる', '周期的な爆発音（ボン音/ポンピング）、EGT上昇、N1変動、出力低下および機体振動'],
+        answer: 3,
+        explain: '空気流の剥離と逆流が起きている状態のため、パワー（負荷）を下げて空気流を整流・回復させる。'
+      },
+      {
+        id: 33, category: 'エンジン・動力', tag: '異常',
+        q: '飛行中のフレームアウト（炎失火）を疑うべき計器変化はどれか。',
+        choices: ['エンジン音低下とともにEGT・N1・トルクが急低下し、スプラグクラッチ切離しによりNRのみ慣性維持される', 'EGTとトルクが同時に振り切れる', 'NRだけ即座にゼロになる', '高度計のみ停止する'],
+        answer: 0,
+        explain: '即座にコレクティブを下げてNRを確保しオートローテーション進入を行う。'
+      },
+      {
+        id: 34, category: 'エンジン・動力', tag: '制御',
+        q: 'ガバナーモード（AUTO）からマニュアル燃料制御（EMER/MAN）へ切り替える主な目的はどれか。',
+        choices: ['巡航速度を2倍にするため', 'N2ガバナー等の自動制御系故障時に、パイロットの手動スロットル操作で燃料流量とNRを直接管理するため', '燃費を半分にするため', '着氷を溶かすため'],
+        answer: 1,
+        explain: '手動時は過回転・オーバーテンプ保護が薄れるため、コレクティブ操作とスロットル操作の繊細な協調が必要になる。'
+      },
+      {
+        id: 35, category: 'エンジン・動力', tag: '計測',
+        q: 'トルクメータ（Torquemeter）の役割として正しいものはどれか。',
+        choices: ['燃料タンク内の残量重量を表示する', '外気温を測定する', 'エンジンからトランスミッションへ伝達される軸トルクを油圧・変位等で計測し、駆動系やエンジンの出力限界を監視する', 'テイルローター角を表示する'],
+        answer: 2,
+        explain: '低温・低高度ではエンジン熱限界より先にトランスミッション側のトルク限界に到達しやすい。'
+      },
+      {
+        id: 36, category: 'エンジン・動力', tag: '動力',
+        q: 'フリーホイーリングユニット（スプラグクラッチ）が不可欠な理由はどれか。',
+        choices: ['飛行中にエンジンを逆回転させるため', '油圧オイルを濾過するため', 'バッテリーを充電するため', 'エンジン減速・停止時に駆動軸をローター系から自動切離し、エンジン引きずり抵抗なしでオートローテーションを可能にするため'],
+        answer: 3,
+        explain: '駆動方向のみトルクを伝え、ローター側が速くなると空転するワンウェイクラッチ構造。'
+      },
+      {
+        id: 37, category: 'エンジン・動力', tag: '性能',
+        q: 'FOD（異物吸入）で圧縮機ブレードに損傷が生じると、同一出力時のエンジン指標はどう変化しやすいか。',
+        choices: ['圧縮効率が低下するため必要燃料が増え、EGT上昇・N1変動・サージ余裕の低下を招く', 'EGTが大幅に下がり燃費が良くなる', '一切計器に現れない', 'トルク限界だけが2倍になる'],
+        answer: 0,
+        explain: '飛行前点検での吸気ダクト異物・損傷確認は性能余裕および安全確保に直結する。'
+      },
+      {
+        id: 38, category: 'エンジン・動力', tag: '性能',
+        q: '着氷条件下などでエンジン防氷・パーティクルセパレータ（防塵/吸気装置）を作動させた際の一般的影響はどれか。',
+        choices: ['出力が10%向上しEGTが下がる', '抽気や吸気圧力損失により最大発揮出力が減少し、同一出力でのEGTが高くなる', '燃料消費率がゼロになる', 'ローター直径が伸びる'],
+        answer: 1,
+        explain: '性能余裕が減るため、離着陸重量やホバリング余裕の再確認が重要となる。'
+      },
+      {
+        id: 39, category: 'エンジン・動力', tag: '系統',
+        q: 'エンジンオイル系統の主な4つの機能とチップディテクタの組み合わせとして正しいのはどれか。',
+        choices: ['燃焼・冷却・防氷・発電', 'チップディテクタは燃料水分のみ検知', '潤滑・冷却・洗浄・シール機能を担い、チップディテクタは摩耗による金属粉混入を早期検知する', 'チップディテクタは油量を増やす'],
+        answer: 2,
+        explain: '警告灯点灯時は内部故障進展の可能性があり、他の警報・油圧/油温・機体振動と合わせて判断する。'
+      },
+      {
+        id: 40, category: 'エンジン・動力', tag: '始動',
+        q: '始動失敗（不着火・ホットスタート等）後に規定のドライモータリング（空回し）を行う主な理由はどれか。',
+        choices: ['ローターブレードのワックスがけをするため', 'バッテリー残量を回復させるため', 'タイヤ空気圧を上げるため', '燃焼室・排気系に残留した未燃燃料を排出し、次回の再始動時にアフターバーンやホットスタートを防ぐため'],
+        answer: 3,
+        explain: '燃料遮断・イグニッションOFFのままスターター回転で空気を送り内部をパージする。'
+      },
+
+      // ==================== Category 3: システム・機体 (IDs 41-60) ====================
+      {
+        id: 41, category: 'システム・機体', tag: '動力',
+        q: 'メイントランスミッション（Main Transmission）の主な機能はどれか。',
+        choices: ['パワータービン（N2）の高速低トルクを主ローターの低速高トルクに減速し、テイルローターや補機駆動へ分配する', '直流電気を交流へ変換する', 'エンジン吸気を圧縮する', '燃料を冷却してタンクへ戻す'],
+        answer: 0,
+        explain: '油圧ポンプ、オイルポンプ、回転計ピックアップ等の駆動も担う機体の中枢ユニット。'
+      },
+      {
+        id: 42, category: 'システム・機体', tag: '動力',
+        q: 'テイルローター駆動系に配置される中間ギアボックス（42°）とテイルギアボックス（90°）の役割はどれか。',
+        choices: ['左右スキッドを昇降させる', '駆動シャフトの角度を段階的に変換しつつ減速し、垂直尾翼上部のテイルローターへ動力を伝達する', 'キャビン空調の向きを変える', '油圧配管の空気を抜く'],
+        answer: 1,
+        explain: '点検時はオイルサイトグラスの量・変色・漏れ・チップディテクタおよびシャフト連結部のガタを確認する。'
+      },
+      {
+        id: 43, category: 'システム・機体', tag: '危険',
+        q: 'スプラグクラッチの「固着」と「滑り」がそれぞれ引き起こす現象として正しいものはどれか。',
+        choices: ['固着時は燃費が改善する', '滑り時は着陸衝撃が弱まる', '固着時はエンジン故障でオートローテーションに移っても引きずり抵抗でNRが急低下し、滑り時は出力伝達不能・エンジン過回転の恐れがある', 'どちらも無害である'],
+        answer: 2,
+        explain: '飛行前・始動後・ランダウン時のクラッチ点検（スプリット確認）で正常切離しを必ず確認する。'
+      },
+      {
+        id: 44, category: 'システム・機体', tag: '油圧',
+        q: '操縦系統油圧システムの基本構成要素として正しいものはどれか。',
+        choices: ['燃料ノズル、燃焼室、イグナイタ', 'バッテリー、インバータ、整流器のみ', 'ピトー管と静圧孔', 'リザーバ、油圧ポンプ、フィルタ、リリーフ/バイパス弁、およびサイクリック/コレクティブのサーボアクチュエータ'],
+        answer: 3,
+        explain: '主にサイクリック・コレクティブの操舵力を軽減し、滑らかな精密操作を可能にする。'
+      },
+      {
+        id: 45, category: 'システム・機体', tag: 'UH-1比較',
+        q: '204Bと後継のUH-1系派生型などの油圧系統を比較する際、限定変更で特に確認すべき点はどれか。',
+        choices: ['シングル系統かデュアル系統か、および系統故障時の影響範囲・操舵力変化・遮断手順の違いを搭乗機仕様で正確に把握すること', 'どの型も全油圧系統が一切搭載されていない', '全型が3重系統のフライバイワイヤである', '故障時の手順はすべて不要である'],
+        answer: 0,
+        explain: '機体シリーズ・派生型によって油圧冗長性やバイパス操作が異なるため、思い込みを排除して確認する。'
+      },
+      {
+        id: 46, category: 'システム・機体', tag: '油圧',
+        q: '飛行中に油圧アシストが喪失した際、一般的にパイロットが体感する操縦特性はどれか。',
+        choices: ['操作力がゼロになって勝手に回る', 'スティック（特にコレクティブやサイクリック）が非常に重くなり、高速時ほど空力反力による操作力が増大しやすい', '自動的に水平維持する', 'ラダーペダルだけ動かなくなる'],
+        answer: 1,
+        explain: '減速によって空力負荷を減らし、急操作を避けて緩やかな修正とランオン着陸等を計画する。'
+      },
+      {
+        id: 47, category: 'システム・機体', tag: '燃料',
+        q: '204B系の燃料系統に含まれる代表装備の組み合わせはどれか。',
+        choices: ['翼端外装のみ', '手動自転車ポンプのみ', '耐衝撃性等を考慮したブラダー型セル（燃料タンク）、ブースターポンプ、遮断バルブ、低圧フィルタ・バイパス監視', '重油専用加熱炉'],
+        answer: 2,
+        explain: '複数のセルが連結され、低圧警報やフィルタ詰まり警報により燃料系統の異常を監視する。'
+      },
+      {
+        id: 48, category: 'システム・機体', tag: '燃料',
+        q: '燃料ブースターポンプが故障した際のリスクとして適切なものはどれか。',
+        choices: ['燃料タンクが瞬時に満タンになる', 'エンジン出力が20%向上する', 'オイル圧力が急上昇する', 'サクションフィード（自然吸引）に依存するため、高高度や高温時に燃料のベーパーロック／キャビテーションが生じやすくなる'],
+        answer: 3,
+        explain: '飛行規程の高度制限や予防着陸基準に従って無理のない高度帯・経路を選択する。'
+      },
+      {
+        id: 49, category: 'システム・機体', tag: '電気',
+        q: 'DC28V電気系統でバス（Main / Essential / Non-Essential等）を分割設計する目的はどれか。',
+        choices: ['発電機故障や短絡時に不要回路を迅速に切り離し、飛行安全に必須な計器・通信・警報への電力供給を守るため', '電線の重量を重くするため', 'バッテリーを常時空にするため', '機内照明を点滅させるため'],
+        answer: 0,
+        explain: '異常時はマニュアルのロードシェディング手順に沿って電源を確保する。'
+      },
+      {
+        id: 50, category: 'システム・機体', tag: '電気',
+        q: 'スターター・ジェネレータの特徴として正しいものはどれか。',
+        choices: ['燃料を直接噴射する', 'エンジン始動時は直流電動機としてN1を駆動し、自立運転後は発電機としてDC28V電力を供給する', '主ローターを直接回す', '交流115Vのみを発電する'],
+        answer: 1,
+        explain: '1台2役のため重量・容積効率が良く、始動後にジェネレータスイッチの投入と電圧・負荷確認を行う。'
+      },
+      {
+        id: 51, category: 'システム・機体', tag: '電気',
+        q: 'インバータ（Inverter）の役割として正しいものはどれか。',
+        choices: ['高高度の酸素を作り出す', '交流をガソリンに換える', '直流28Vを交流115V/26V（400Hz等）へ変換し、姿勢指示器・ジャイロ計器・航法装置等へ供給する', 'ブレーキ油圧を作る'],
+        answer: 2,
+        explain: 'インバータ異常時は姿勢・方位などAC依存計器の喪失に注意し、予備/DC計器や有視界参照を優先する。'
+      },
+      {
+        id: 52, category: 'システム・機体', tag: '電気',
+        q: '飛行中にサーキットブレーカー（CB）がトリップ（飛び出し）した際の基本原則はどれか。',
+        choices: ['反応があるまで10回連続で押し込む', 'すべてのCBを同時に引き抜く', 'テープで固定して押さえつける', '短絡・発火リスクがあるため安易に再投入せず、飛行に不可欠な系統に限りクールダウン後の1回限定確認など規程手順を守る'],
+        answer: 3,
+        explain: '焦げ臭い・発煙がある場合は絶対に再投入しない。'
+      },
+      {
+        id: 53, category: 'システム・機体', tag: '操縦',
+        q: 'フリクションアジャスト（Friction Adjust）装置の役割と離着陸時の注意点はどれか。',
+        choices: ['操縦桿の抵抗を調整して巡航疲労を軽減するものだが、過度に締めすぎると繊細な操縦や非常時即応を阻害する', '主ローターのピッチ限界を変える', '自動操縦装置そのものである', 'エンジン回転数を固定する'],
+        answer: 0,
+        explain: '特にホバリング・離着陸・非常操作前は必要以上に固くならないよう設定を確認する。'
+      },
+      {
+        id: 54, category: 'システム・機体', tag: '機体',
+        q: 'スキッド型着陸装置のクロストゥーブ（Cross Tube）が果たす主な役割とハードランディング後の注意点はどれか。',
+        choices: ['内部に燃料を貯蔵している', 'たわみ変形により着地衝撃を吸収する構造であり、ハードランディング後は亀裂・永久変形・スキッド間隔広がりを点検する', '飛行中に自動収納される', '空力揚力を生み出す'],
+        answer: 1,
+        explain: '衝撃限界超過を疑う場合は必ず運航を停止し、整備確認を得る。'
+      },
+      {
+        id: 55, category: 'システム・機体', tag: '重心',
+        q: '前後重心（Longitudinal CG）が前方限界または後方限界を超えた際の操縦影響はどれか。',
+        choices: ['前後どちらでも一切変化しない', '右ロールだけ起きる', '前方過大は後方サイクリック不足（フレア困難等）、後方過大は前方サイクリック不足や巡航時の縦安定性低下を招く', '燃料消費が止まる'],
+        answer: 2,
+        explain: 'ホバリングでのサイクリック位置と、巡航・減速操作時の余裕量（マージン）が失われる点が危険。'
+      },
+      {
+        id: 56, category: 'システム・機体', tag: '重心',
+        q: '横重心（Lateral CG）が片側に大きく偏った場合に生じる問題はどれか。',
+        choices: ['高度計が1000ftずれる', 'N1が必ず20%上がる', 'ピトーヒートが効かなくなる', 'ホバリング時の傾きが大きくなり、片側方向のサイクリック操作余裕やロール制御限界が狭まる'],
+        answer: 3,
+        explain: '乗客・貨物配置や不均衡な消費時は重量配分表に基づき許容範囲内か事前確認する。'
+      },
+      {
+        id: 57, category: 'システム・機体', tag: '計器',
+        q: 'ピトー管の閉塞と静圧孔の閉塞が計器に与える典型的な影響はどれか。',
+        choices: ['ピトー閉塞時は対気速度計が不正確（上昇時増・降下時減等）、静圧閉塞時は高度計凍結・昇降計ゼロ固定・速度計異常が生じる', '両方とも燃料計のみ影響する', '高度計が真値を2倍示す', 'エンジン回転計が止まる'],
+        answer: 0,
+        explain: '凍結や虫の詰まりに備え飛行前カバー外し・点検および防氷加熱確認が基本。'
+      },
+      {
+        id: 58, category: 'システム・機体', tag: '空調',
+        q: 'ブリードエア（圧縮機抽気）によるキャビン暖房・デフォッガを使用した場合、エンジン余裕への影響はどれか。',
+        choices: ['エンジン出力が大幅に増加する', '圧縮空気を一部奪うため、わずかに最大出力余裕が減少しEGTが高めに推移する', 'EGTが大幅に低下する', '燃料が減らなくなる'],
+        answer: 1,
+        explain: '高温・高地など性能余裕が厳しい離着陸時は、不要なブリード負荷を切って性能を確保する。'
+      },
+      {
+        id: 59, category: 'システム・機体', tag: '警報',
+        q: '操縦席の警報・注意灯（Master Warning / Caution）において「赤色」と「アンバー（黄色）」が示す優先度はどれか。',
+        choices: ['赤は正常点灯、黄は消灯確認用', 'どちらも優先度は最下位', '赤色は緊急・即時対応を要する警告（火災・低NR等）、アンバーは注意・監視や確認を要する異常（チップ・発電機等）', '黄のほうが火災を意味する'],
+        answer: 2,
+        explain: '赤灯点灯時は機体姿勢・NR確保とともに最優先で該当非常操作を実行する。'
+      },
+      {
+        id: 60, category: 'システム・機体', tag: '振動',
+        q: '飛行中に発生する振動の周波数（1P・2P・高周波）から原因を推定する一般的対応はどれか。',
+        choices: ['1Pは常に計器盤の電球切れ', '高周波は常にスキッドの泥', '2Pは常に燃料残量少', '低周波1P（1回転1回）は主ローターバランス、2Pはトラッキングや2枚ブレード特性、高周波はテイルローターやギア・駆動系異常を疑う'],
+        answer: 3,
+        explain: '振動の質と変化傾向を把握することで、重大損傷（ギア・テイルローター破損等）の予兆を早く察知できる。'
+      },
+
+      // ==================== Category 4: 非常操作・限界事項 (IDs 61-80) ====================
+      {
+        id: 61, category: '非常操作・限界事項', tag: '非常',
+        q: 'IGEホバリング中に突然エンジンが故障した場合の基本対処手順はどれか。',
+        choices: ['ラダーで機首方位を維持し、コレクティブを固定したまま降下に合わせて接地直前に引き上げて衝撃を緩衝する（無理な前進をしない）', '即座に機首を45度下げ加速する', 'コレクティブを全閉のまま一気に着地する', 'スロットルだけを全開にする'],
+        answer: 0,
+        explain: '低高度ホバリングから前進しようとすると高度不足でスキッドが引っかけ転覆（ダイナミックロールオーバー）のリスクが高まる。'
+      },
+      {
+        id: 62, category: '非常操作・限界事項', tag: '非常',
+        q: '巡航飛行中のエンジン故障時に最優先すべき初期操作の組み合わせはどれか。',
+        choices: ['まず無線で詳細な報告書を読み上げる', '直ちにコレクティブを下げてNRを維持し、最適滑空速度に整えつつ風向きと着陸可能地を選定する', 'コレクティブを上げて高度を稼ぐ', 'ブレーキを踏む'],
+        answer: 1,
+        explain: 'NRの回復と維持（ローターエネルギー確保）が全ての生命線。'
+      },
+      {
+        id: 63, category: '非常操作・限界事項', tag: '非常',
+        q: 'オートローテーション中の主ローター回転数（NR）が低すぎる・高すぎるときの基本調整法はどれか。',
+        choices: ['スロットル全開のみで調整する', 'ラダーだけでNRを調整する', '高NRにはコレクティブをわずかに上げ（または減速フレア気味）、低NRにはコレクティブ下げと適切な前方サイクリックで回復する', '何もしない'],
+        answer: 2,
+        explain: '回転数限界を超過せず、接地直前に十分な回転エネルギーを蓄えることが成功の鍵。'
+      },
+      {
+        id: 64, category: '非常操作・限界事項', tag: '限界',
+        q: 'H-V曲線（Height-Velocity Diagram / デッドマンズカーブ）の運用上の意味はどれか。',
+        choices: ['燃料消費が最も少ない巡航速度線図', '騒音規制の上限曲線', '旋回半径の計算図', 'エンジン故障時に安全にオートローテーション接地することが困難な「高度・対気速度の回避領域」を示す図表'],
+        answer: 3,
+        explain: '離陸・アプローチ時は必要以上に回避領域内に滞留しない飛行プロファイルを心がける。'
+      },
+      {
+        id: 65, category: '非常操作・限界事項', tag: '非常',
+        q: 'オートローテーション着陸終盤のフレアおよびクッションのタイミングを誤った場合のリスクはどれか。',
+        choices: ['高すぎるフレア・過早クッションは高高度でNRと速度を使い切り垂直落下、遅すぎは過大な降下率によるハードランディングになる', 'どちらでも自動的に浮き上がる', 'エンジンが自動再始動する', '影響は全くない'],
+        answer: 0,
+        explain: '接地高度を見極め、フレアで降下率・前進速度を殺し、最後に残ったNRエネルギーで優しく接地させる。'
+      },
+      {
+        id: 66, category: '非常操作・限界事項', tag: '非常',
+        q: 'ホバリング中にテイルローター推力が喪失（スピン開始）した際の即時対応はどれか。',
+        choices: ['コレクティブを最大に引き上げる', '直ちにコレクティブを下げるかスロットルを絞ってトルクを除去し、可能な限り水平を保って接地する', 'そのまま上昇し続ける', '燃料タンクを切り替える'],
+        answer: 1,
+        explain: 'エンジン出力（トルク）が残っていると急激な右ヨーが止まらないため、即座にトルクを断つことが最優先。'
+      },
+      {
+        id: 67, category: '非常操作・限界事項', tag: '非常',
+        q: '巡航飛行中にテイルローター駆動系が破断・推力喪失した場合の基本的な飛行・着陸方針はどれか。',
+        choices: ['直ちにホバリング停止する', 'バック飛行で帰投する', '前進速度があれば垂直尾翼の風見安定効果を利用して直進性を確保し、パワー制御・オートローテーション等を組み合わせ低トルクで着陸する', 'フルパワーで急上昇する'],
+        answer: 2,
+        explain: '対気速度が保てれば垂直尾翼が機首振れをある程度抑制する。接地前にトルクを絞る判断が重要。'
+      },
+      {
+        id: 68, category: '非常操作・限界事項', tag: '非常',
+        q: 'テイルローターの制御リンクが固着（右または左ペダル位置で固定）した場合の機首制御法はどれか。',
+        choices: ['絶対にパワーを変えない', '操縦桿から手を離す', '機体を90度バンクさせて飛ぶ', 'エンジンパワー（トルク）増減と前進速度（垂直尾翼効果）の組み合わせで機首の横滑りを調整し、ランオン着陸等を検討する'],
+        answer: 3,
+        explain: 'パワーを上げれば機首は右へ、下げれば左へ振れる（反時計回り主ローター機の場合）特性を活用する。'
+      },
+      {
+        id: 69, category: '非常操作・限界事項', tag: '非常',
+        q: '飛行中に油圧系統故障（Hydraulic Failure）警報・重さ増大が発生した場合の基本処置はどれか。',
+        choices: ['速度を管理して操舵力を抑え、急操作を避けて系統マニュアルに従い不要な操作を控えたうえ、安全にランオン着陸等を計画する', '直ちに背面飛行を試みる', '最大限の高速で飛ばし続ける', 'メインスイッチを切る'],
+        answer: 0,
+        explain: '速度と操舵荷重の関係を意識し、ホバリング移行・接地時は余裕ある進入角度・操作計画を立てる。'
+      },
+      {
+        id: 70, category: '非常操作・限界事項', tag: '非常',
+        q: '低Gやマストバンピングの兆候を感じた際の「絶対に行ってはいけない操作」はどれか。',
+        choices: ['穏やかに後方サイクリックを引くこと', 'ローター荷重（G）を回復させる前に、横方向（特に左）へ大きくサイクリックを倒すこと', 'コレクティブを適正に扱うこと', '速度を抑えて姿勢を安定させること'],
+        answer: 1,
+        explain: '無荷重状態での横サイクリックはハブを極端に傾け、マストへの衝突・破断を招く致命的リスクになる。'
+      },
+      {
+        id: 71, category: '非常操作・限界事項', tag: '非常',
+        q: '始動時または地上でのエンジン火災（Engine Fire on Ground）が発生した際の基本手順はどれか。',
+        choices: ['コレクティブを上げて離陸し風で消す', '燃料ポンプを全開にする', '燃料供給を遮断（カットオフ／シャットオフバルブ閉）し、電源管理・ドライモータリング判断・消火器対応を行い速やかに退避する', '窓を全部閉めて待つ'],
+        answer: 2,
+        explain: '燃焼の3要素のうち特に燃料遮断を確実に実施し、搭乗者の安全確保を最優先とする。'
+      },
+      {
+        id: 72, category: '非常操作・限界事項', tag: '非常',
+        q: '飛行中にエンジン火災警報（Engine Fire）が点灯した際の基本対応はどれか。',
+        choices: ['目的地まであと30分巡航継続する', '速度を上げて様子を見る', '火災警報のヒューズを抜く', '該当確認のうえ燃料遮断・エンジン停止、必要時消火装置作動（搭載機）を行い、直ちにオートローテーション等で緊急着陸を実施する'],
+        answer: 3,
+        explain: '火災進行は構造破断や操縦不能につながるため、早期着陸が絶対原則。'
+      },
+      {
+        id: 73, category: '非常操作・限界事項', tag: '非常',
+        q: '電気火災または機内での異臭・白煙発生時に取るべき基本対応はどれか。',
+        choices: ['不要電気回路やジェネレータ・バッテリー電源を遮断し、煙の状況に応じ換気を調整して可及的速やかに着陸する', 'すべてのCBを入れ直す', '機内ライトを全点灯する', '飛行を長時間継続する'],
+        answer: 0,
+        explain: '電源を断つことで発火源を除去しつつ、必要最低限の飛行安全手段を優先する。'
+      },
+      {
+        id: 74, category: '非常操作・限界事項', tag: '非常',
+        q: 'チップディテクタ警告灯が点灯した場合、一般に重大性・即時性が最も高く警戒される対応方針はどれか。',
+        choices: ['どの箇所でも次回定時点検まで無視する', '対象箇所（エンジン／メインT/M／42°／90°）と併用兆候（油圧・油温・振動）を確認し、飛行規程の「直ちに着陸／予防着陸」基準に従う', '空中停止してスイッチを連打する', '急上昇して冷やす'],
+        answer: 1,
+        explain: '駆動系ギアの金属粉は破断前兆となる恐れがあるため、慎重に予防着陸を選定する。'
+      },
+      {
+        id: 75, category: '非常操作・限界事項', tag: '非常',
+        q: 'DCジェネレータ故障によりバッテリーのみの供給となった際、真っ先に実施すべきことはどれか。',
+        choices: ['防氷ヒート・照明を全開にする', 'インバータを繰り返しON/OFFする', 'ロードシェディング（不要電気負荷の遮断）を行い、必要最小限の計器・通信機器を残して速やかに着陸する', '燃料をすべて投棄する'],
+        answer: 2,
+        explain: 'バッテリー容量には限りがあるため、消灯・機器制限で電力を温存し夜間や計器依存時ほど早期着陸を急ぐ。'
+      },
+      {
+        id: 76, category: '非常操作・限界事項', tag: '非常',
+        q: 'N2ガバナー故障によりエンジンが過回転側または低回転側へ暴走・停滞した際の基本対応はどれか。',
+        choices: ['主ローターを完全に止める', 'スロットルを固定したままにする', 'バッテリーを切る', 'マニュアル燃料制御（EMER/MAN）へ移行し、コレクティブ操作とスロットル操作を協調させてNR・N2を適正範囲へ維持する'],
+        answer: 3,
+        explain: '限界超過を防ぎながら安全な着陸場へ向かい早急に着陸する。'
+      },
+      {
+        id: 77, category: '非常操作・限界事項', tag: '非常',
+        q: '燃料低圧警報や燃料フィルタバイパス警報が点灯した際の判断として適切なものはどれか。',
+        choices: ['燃料供給不良や異物混入による突然のフレームアウトを警戒し、飛行規程に基づき速やかな予防着陸を実施する', 'タンクが満タンになるまでそのまま飛ぶ', '急上昇して低圧を解消する', '警報灯のカバーを外す'],
+        answer: 0,
+        explain: 'バイパス状態では未濾過燃料がエンジンへ流れ、FCU詰まりや失火のリスクが増大する。'
+      },
+      {
+        id: 78, category: '非常操作・限界事項', tag: '限界',
+        q: '超過禁止速度（Vne）が高高度・高温・大重量の条件下で低下する主な空力的理由はどれか。',
+        choices: ['高度が高いほど空気抵抗が重くなるため', '空気密度低下や必要推力増加により、後退ブレード失速マージンや圧縮性限界がより低い対気速度で到達するため', 'GPS受信感度が落ちるため', 'エンジン音が大きくなるため'],
+        answer: 1,
+        explain: '密度高度と重量の悪化に伴い、TAS増大と迎角増大の双方が失速余裕を圧迫する。'
+      },
+      {
+        id: 79, category: '非常操作・限界事項', tag: '限界',
+        q: 'エンジン運用において、低高度低温時と高高度高温時で最初に到達しやすい限界の組み合わせはどれか。',
+        choices: ['低高度低温時は常にEGT限界', '高高度高温時は常に燃料タンク容量限界', '低高度低温時はトルク限界、高高度高温時はEGT（TOT/MGT）またはN1限界が先達しやすい', 'どちらも常に速度限界'],
+        answer: 2,
+        explain: '低温高密度では空気が重く出力が出るためトランスミッション許容トルクが制約になり、高温低密度では熱限界が先に効く。'
+      },
+      {
+        id: 80, category: '非常操作・限界事項', tag: '危険',
+        q: 'ダイナミックロールオーバー（横転）の3要素と、発生兆候時に確実な唯一の回復操作はどれか。',
+        choices: ['反対側へサイクリックを倒し続けること', 'コレクティブを上げて一気に飛び立つこと', 'ラダーだけを踏み抜くこと', '支点形成・横方向ロールモーメント・限界傾角超過の3要素で、回復は直ちにコレクティブを下げて揚力を抜くこと'],
+        answer: 3,
+        explain: 'スキッドが引っかかったままサイクリックのみで戻そうとしても間に合わず、コレクティブダウンが最も確実。'
+      },
+
+      // ==================== Category 5: 法規・耐空性分類 (IDs 81-100) ====================
+      {
+        id: 81, category: '法規・耐空性分類', tag: '耐空性',
+        q: '耐空性審査要領における回転翼航空機の主な耐空類別区分はどれか。',
+        choices: ['輸送TA級・輸送TB級・普通N級', '小型S級・大型L級のみ', '単座A級・複座B級のみ', '高速H級・低速E級のみ'],
+        answer: 0,
+        explain: '機体重量・発動機数・1発停止時性能・安全性設計水準に応じて類別が定められている。'
+      },
+      {
+        id: 82, category: '法規・耐空性分類', tag: '耐空性',
+        q: '耐空性審査要領において、輸送TB級（Category B）に該当する最大離陸重量の上限基準はどれか。',
+        choices: ['2,722 kg以下', '9,072 kg（20,000 lb）以下', '15,000 kg以下', '50,000 kg以下'],
+        answer: 1,
+        explain: '重量要件に加え、発動機数や安全性・非常性能要件を総合してTA級／TB級が区分される。'
+      },
+      {
+        id: 83, category: '法規・耐空性分類', tag: 'TB級根拠',
+        q: '単発回転翼機（204B等）が輸送TA級ではなく「輸送TB級」に分類される主な技術的理由はどれか。',
+        choices: ['プロペラがないため', '搭乗員が2名未満のため', '1発動機停止後に安全な継続飛行・離陸上昇を行う性能要件（カテゴリーA要件）を満たせない構造であるため', 'スキッドを装備しているため'],
+        answer: 2,
+        explain: '単発機は発動機停止＝オートローテーション着陸前提となるため、TA級要件を満たせない。'
+      },
+      {
+        id: 84, category: '法規・耐空性分類', tag: 'TB級根拠',
+        q: '輸送TB級と普通N級を比較したとき、輸送TB級でより厳格に求められやすい安全性要件の例はどれか。',
+        choices: ['外装塗装の色の指定のみ', '室内テレビの設置義務', '座席を必ず100席以上置くこと', '燃料タンク防護・耐火構造・システム安全性・緊急着陸耐性・飛行性能規定などのより高い安全基準'],
+        answer: 3,
+        explain: '輸送目的での安全性・信頼性を担保するため、普通N級より厳しい設計・証明基準が適用される。'
+      },
+      {
+        id: 85, category: '法規・耐空性分類', tag: '限定変更',
+        q: '富士ベル式204B（JB型等）の型式・耐空類別を口述試験で整理する際の基本姿勢はどれか。',
+        choices: ['当該機の耐空類別（輸送TB級）の根拠、重量・装備要件、派生型との性能・システム差を正確な規定値とともに説明できること', '軍用型と完全同一の法規で飛べると回答する', '型式名だけ覚えていれば不要', 'すべて海外法のみで運用すると回答する'],
+        answer: 0,
+        explain: '民間耐空性審査要領と飛行規程の枠組みで安全性を説明できることが求められる。'
+      },
+      {
+        id: 86, category: '法規・耐空性分類', tag: '試験',
+        q: '型式限定変更（口述・実技）審査で体系的に問われる3つの柱はどれか。',
+        choices: ['①塗装デザイン、②歴史年表、③機内サービス', '①機体構造・システム知識、②限界事項・非常操作、③飛行性能・運用法規', '①英語会話、②写真撮影、③無線自作', '①機長年齢、②出身地、③飛行靴の色'],
+        answer: 1,
+        explain: '当該型式を安全・合法に運航する総合的能力が評価される。'
+      },
+      {
+        id: 87, category: '法規・耐空性分類', tag: '法規',
+        q: '航空法第59条に基づき航空機に備え付けることが義務付けられる書類の組み合わせはどれか。',
+        choices: ['パスポート、保険証券、免許証コピーのみ', '購入領収書とパンフレット', '航空機登録証明書、耐空証明書、運用限界等指定書、飛行規程、搭載用航空日誌', '地図帳のみ'],
+        answer: 2,
+        explain: '飛行前確認で有効期限・記載内容・欠落の有無を必ず確認する。'
+      },
+      {
+        id: 88, category: '法規・耐空性分類', tag: '法規',
+        q: '有視界飛行方式（VFR）と計器飛行方式（IFR）の運用・装備面の違いとして正しいものはどれか。',
+        choices: ['IFRは夜間しか飛べない', 'VFRは雲中に入ってよい', 'IFRには飛行計画不要', 'VFRは気象条件維持と目視による障害物・他機回避が基本だが、IFRは計器飛行装備要件・航法機器要件および管制承認に従い運航する'],
+        answer: 3,
+        explain: '204Bの個別機体がどの飛行方式（昼間/夜間VFR、IFR）に適合するかは装備・運用限界等指定書で確認する。'
+      },
+      {
+        id: 89, category: '法規・耐空性分類', tag: '法規',
+        q: '航空法・施行規則における最低安全高度の基本基準（回転翼機の特例を除く一般則）として正しいものはどれか。',
+        choices: ['人または家屋の密集地域では水平600m範囲内の最も高い障害物上端から300m、その他の地域では人・物件から150m', '密集地域50m・その他10m', '全地域一律1,000m', '全地域高度制限なし'],
+        answer: 0,
+        explain: 'ただし離着陸時や緊急時、安全確保のうえでの許可飛行、回転翼機の規定特例を正確に区別して運用する。'
+      },
+      {
+        id: 90, category: '法規・耐空性分類', tag: '法規',
+        q: '航空法に基づく燃料携行量（出発前計画）の基本的考え方はどれか。',
+        choices: ['片道分のちょうど90%でよい', '目的地までの予定消費量に加え、気象悪化・迂回・待機等に備えた法定の予備燃料を積載し、向かい風や消費率悪化を織り込んで計画する', '着陸直前に給油すればよい', '予備燃料は飛行距離の1%で固定'],
+        answer: 1,
+        explain: '回転翼航空機では飛行方式（VFR/IFR）や代替着陸場要件に応じた施行規則の燃料要件を飛行計画ごとに確認する。'
+      },
+      {
+        id: 91, category: '法規・耐空性分類', tag: '法規',
+        q: '航空法第73条の2（機長の出発前確認）で確認が義務付けられている代表項目はどれか。',
+        choices: ['整備士の出身地のみ', '乗客の趣味', '当該機の耐空性・整備状態、燃料・潤滑油量、重量配分（重心）、気象情報、航空路状況、各装置の作動状況', '機体販売価格'],
+        answer: 2,
+        explain: '機長はこれらの安全確認が完了するまで出発させてはならない。'
+      },
+      {
+        id: 92, category: '法規・耐空性分類', tag: '耐空性',
+        q: '耐空証明の有効期間（一般原則）と耐空性改善通報（TCD/AD）の位置づけはどれか。',
+        choices: ['耐空証明は永久に有効', 'TCDは任意読物で無視可', '有効期間は10日', '耐空証明は原則1年有効（特定要件で延長制度等あり）であり、TCD/ADは安全確保のため義務的に実施・適合確認が求められる'],
+        answer: 3,
+        explain: '検査期限切れや未実施のTCDがある機体は耐空性が失われ飛行できない。'
+      },
+      {
+        id: 93, category: '法規・耐空性分類', tag: '耐空性',
+        q: 'オーバースピード・オーバートルク・ハードランディングなどの限界超過が起きた際の原則的処置はどれか。',
+        choices: ['事象を確実に航空日誌へ記録し、運航を停止して整備確認・耐空性確認が完了するまで飛行を再開しない', '翌日まで誰にも言わず飛ぶ', '音が出なければ問題ない', 'スイッチを切ってリセットすれば復帰'],
+        answer: 0,
+        explain: '内部損傷が表面化しにくい部品（ギア・マスト・クロストゥーブ等）の安全確認が不可欠。'
+      },
+      {
+        id: 94, category: '法規・耐空性分類', tag: '法規',
+        q: '航空機に搭載・管理される関連証明書のうち、無線設備および騒音に関する法定証明はどれか。',
+        choices: ['自動車車検証', '航空機局の無線局免許状と航空機騒音基準適合証明（該当機）', '建築確認済証', 'パスポート'],
+        answer: 1,
+        explain: '航空法・電波法の両面で有効な免許・基準適合状態を維持する必要がある。'
+      },
+      {
+        id: 95, category: '法規・耐空性分類', tag: '法規',
+        q: '重量・重心位置（Weight & Balance）が許容範囲内であることの確認責任と法的影響はどれか。',
+        choices: ['地上支援員だけの責任である', '多少超えても無罪', '機長に出発前確認義務があり、超過・逸脱時は操縦不能リスクに加え耐空性基準違反（航空法違反）となる', '満席時は計算不要'],
+        answer: 2,
+        explain: '貨物・人員・燃料消費による重心移動も含めて離陸から着陸まで範囲内か確認する。'
+      },
+      {
+        id: 96, category: '法規・耐空性分類', tag: '整備',
+        q: '搭載用航空日誌・機体/発動機日誌および不具合の持ち越し（MEL非設定機）に関する原則はどれか。',
+        choices: ['不具合は口頭連絡のみで記録不要', '電球以外はすべて無視してよい', '半年分まとめて記入すればよい', '飛行時間や不具合・整備内容を正確に記録し、MEL非設定機では原則として法定・耐空性に影響する不具合は修理完了まで持ち越し飛行不可'],
+        answer: 3,
+        explain: '記録と確認の徹底が航空機安全管理の基盤となる。'
+      },
+      {
+        id: 97, category: '法規・耐空性分類', tag: '装備',
+        q: '緊急用位置指示無線標識装置（ELT）や救命胴衣等の緊急装備品の搭載要件はどれか。',
+        choices: ['飛行経路（水上飛行距離・山間部等）や運航形態・耐空性要件に応じ規定された装置・数量を搭載し、有効期限・作動を確認する', 'どの飛行でも一切不要', '乗客の半数分だけでよい', '電池切れでも問題ない'],
+        answer: 0,
+        explain: '特に海上飛行や捜索困難地域では生存性向上に直結する重要装備。'
+      },
+      {
+        id: 98, category: '法規・耐空性分類', tag: '法規',
+        q: '航空法第70条等におけるアルコール・薬物の扱いと航空身体検査証明の義務はどれか。',
+        choices: ['離陸直前の少量の飲酒なら許可', '酒気帯びや正常な運航を妨げる恐れのある状態での運航は厳禁であり、操縦士は有効な航空身体検査証明を携行・維持する必要がある', '身体検査は生涯1回のみ', '疲労時は高速で早く帰ればよい'],
+        answer: 1,
+        explain: '安全運航の前提として自身の体調・法令要件を満たすことも機長の責務。'
+      },
+      {
+        id: 99, category: '法規・耐空性分類', tag: '場外',
+        q: '場外離着陸（航空法第79条ただし書）を行う際の許可と安全上の配慮事項はどれか。',
+        choices: ['公園なら無許可で着陸してよい', '障害物に接触してもよい', '原則として国土交通大臣の許可を得るとともに、障害物クリアランス・ダウンウォッシュ飛散物・騒音・周囲安全・緊急離脱ルートを確保する', '風下へ必ず進入する'],
+        answer: 2,
+        explain: '特に204Bクラスのダウンウォッシュは強大であり、未舗装地や周辺物件への配慮が極めて重要。'
+      },
+      {
+        id: 100, category: '法規・耐空性分類', tag: '法規',
+        q: '航空法第76条・76条の2における航空機事故および重大インシデントの定義・義務はどれか。',
+        choices: ['軽傷なら報告不要', '事故報道がなければ隠してよい', '報告は1年後でよい', '墜落・衝突・死傷・火災・大破等は事故、事故発生の恐れがある事態（発動機停止・重大システム故障・場外強制着陸等）は重大インシデントとして法定報告義務が生じる'],
+        answer: 3,
+        explain: '発生時は安全確保・証拠保全のうえ所定の報告手順を速やかに実施する。'
+      }
+    ];
+
+    const STORAGE_KEY = 'bell204b_quiz_v2';
+
+    const app = {
+      state: {
+        answered: 0,
+        correct: 0,
+        masteredIds: [],
+        reviewFlags: [],
+        customQuestions: [],
+        mode: 'quiz', // 'quiz' | 'card'
+        selectedCat: 'all',
+        sessionLength: 20, // 10 | 20 | 30 | 50 | 0 (all)
+        shuffleQuestions: true,
+        shuffleOptions: true
+      },
+      currentView: 'home',
+      session: {
+        items: [],
+        index: 0,
+        score: 0,
+        missedIds: [],
+        answeredCurrent: false,
+        cardRevealed: false,
+        currentOptions: [], // [{ text, isCorrect }]
+        label: ''
+      },
+      _confirmCallback: null,
+
+      init() {
+        this.load();
+        this.bindKeyboard();
+        this.updateHeader();
+        this.showView('home');
+      },
+
+      allQuestions() {
+        return [...DEFAULT_QUESTIONS, ...this.state.customQuestions];
+      },
+
+      load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            this.state = { ...this.state, ...parsed };
+          }
+        } catch (e) {
+          console.error('Load error', e);
+        }
+      },
+
+      save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        } catch (e) {
+          console.error('Save error', e);
+        }
+      },
+
+      toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      },
+
+      openConfirm(title, message, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        this._confirmCallback = onOk;
+        document.getElementById('confirm-ok-btn').onclick = () => {
+          const fn = this._confirmCallback;
+          this.closeConfirm();
+          if (fn) fn();
+        };
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      },
+
+      closeConfirm() {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        this._confirmCallback = null;
+      },
+
+      showView(view) {
+        this.currentView = view;
+        ['home', 'session', 'result', 'browse', 'manage'].forEach(v => {
+          document.getElementById(`view-${v}`).classList.add('hidden');
+        });
+        document.getElementById(`view-${view}`).classList.remove('hidden');
+
+        // Active nav styling
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.nav === view;
+          btn.className = active
+            ? 'nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950'
+            : 'nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-100';
+        });
+
+        this.updateHeader();
+        if (view === 'home') this.renderHome();
+        if (view === 'browse') this.renderBrowse();
+        if (view === 'manage') this.renderManage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      updateHeader() {
+        const total = this.allQuestions().length;
+        const answered = this.state.answered;
+        const acc = answered > 0 ? Math.round((this.state.correct / answered) * 100) : null;
+        const masteredCount = this.state.masteredIds.length;
+        const pct = total > 0 ? Math.min(100, Math.round((masteredCount / total) * 100)) : 0;
+
+        document.getElementById('hdr-total').textContent = total;
+        document.getElementById('hdr-answered').textContent = answered;
+        document.getElementById('hdr-acc').textContent = acc !== null ? `${acc}%` : '--%';
+        document.getElementById('hdr-review').textContent = this.state.reviewFlags.length;
+        document.getElementById('hdr-mastery-bar').style.width = `${pct}%`;
+        document.getElementById('hdr-mastery-pct').textContent = `${pct}%`;
+      },
+
+      setMode(mode) {
+        this.state.mode = mode;
+        this.save();
+        this.renderHome();
+      },
+
+      toggleSetting(key) {
+        this.state[key] = !this.state[key];
+        this.save();
+        this.renderHome();
+      },
+
+      getFilteredPool(catKey = this.state.selectedCat) {
+        const all = this.allQuestions();
+        if (catKey === 'all') return all;
+        if (catKey === 'review') return all.filter(q => this.state.reviewFlags.includes(q.id));
+        if (catKey === 'custom') return this.state.customQuestions;
+        return all.filter(q => q.category === catKey);
+      },
+
+      renderHome() {
+        const qBtn = document.getElementById('mode-btn-quiz');
+        const cBtn = document.getElementById('mode-btn-card');
+        if (this.state.mode === 'quiz') {
+          qBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow';
+          cBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-slate-200';
+        } else {
+          cBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-sky-500 text-slate-950 shadow';
+          qBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-slate-200';
+        }
+
+        // Category Chips
+        const chipDefs = [
+          { key: 'all', label: 'すべて' },
+          ...CATEGORIES.map(c => ({ key: c, label: c })),
+          { key: 'review', label: '要復習のみ' },
+          { key: 'custom', label: '自作問題のみ' }
+        ];
+        const chipsEl = document.getElementById('home-cat-chips');
+        chipsEl.innerHTML = '';
+        chipDefs.forEach(def => {
+          const count = this.getFilteredPool(def.key).length;
+          const active = this.state.selectedCat === def.key;
+          const btn = document.createElement('button');
+          btn.onclick = () => {
+            this.state.selectedCat = def.key;
+            this.save();
+            this.renderHome();
+          };
+          btn.className = active
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 border border-sky-400 transition'
+            : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition';
+          btn.textContent = `${def.label} (${count})`;
+          chipsEl.appendChild(btn);
+        });
+
+        // Session length buttons
+        const poolLen = this.getFilteredPool().length;
+        const lenDefs = [
+          { val: 10, label: '10問' },
+          { val: 20, label: '20問' },
+          { val: 30, label: '30問' },
+          { val: 50, label: '50問' },
+          { val: 0, label: `全問 (${poolLen})` }
+        ];
+        const lenEl = document.getElementById('home-len-btns');
+        lenEl.innerHTML = '';
+        lenDefs.forEach(ld => {
+          const active = this.state.sessionLength === ld.val;
+          const btn = document.createElement('button');
+          btn.onclick = () => {
+            this.state.sessionLength = ld.val;
+            this.save();
+            this.renderHome();
+          };
+          btn.className = active
+            ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-amber-500 text-slate-950 border border-amber-400 transition'
+            : 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition';
+          btn.textContent = ld.label;
+          lenEl.appendChild(btn);
+        });
+
+        // Shuffle toggles
+        const sq = document.getElementById('toggle-shuffle-q');
+        sq.className = this.state.shuffleQuestions
+          ? 'px-3 py-2 rounded-lg border text-xs font-bold transition bg-emerald-500/15 border-emerald-500/60 text-emerald-300'
+          : 'px-3 py-2 rounded-lg border text-xs font-bold transition bg-slate-900 border-slate-700 text-slate-400';
+        sq.textContent = `問題順シャッフル: ${this.state.shuffleQuestions ? 'ON' : 'OFF'}`;
+
+        const so = document.getElementById('toggle-shuffle-opt');
+        so.className = this.state.shuffleOptions
+          ? 'px-3 py-2 rounded-lg border text-xs font-bold transition bg-emerald-500/15 border-emerald-500/60 text-emerald-300'
+          : 'px-3 py-2 rounded-lg border text-xs font-bold transition bg-slate-900 border-slate-700 text-slate-400';
+        so.textContent = `選択肢シャッフル: ${this.state.shuffleOptions ? 'ON' : 'OFF'}`;
+
+        const startCount = this.state.sessionLength === 0 ? poolLen : Math.min(this.state.sessionLength, poolLen);
+        document.getElementById('start-btn-count').textContent = `${startCount}問`;
+
+        // Quick Category Cards
+        const cardsEl = document.getElementById('home-cat-cards');
+        cardsEl.innerHTML = '';
+        CATEGORIES.forEach((cat, idx) => {
+          const items = this.allQuestions().filter(q => q.category === cat);
+          const mastered = items.filter(q => this.state.masteredIds.includes(q.id)).length;
+          const pct = items.length ? Math.round((mastered / items.length) * 100) : 0;
+          const card = document.createElement('button');
+          card.onclick = () => {
+            this.state.selectedCat = cat;
+            this.state.sessionLength = 0;
+            this.save();
+            this.startSession();
+          };
+          card.className = 'card hover:border-sky-400/70 rounded-2xl p-4 text-left transition space-y-2.5 active:scale-[0.99]';
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] text-amber-400 font-bold">CAT 0${idx + 1}</span>
+              <span class="font-mono text-xs font-bold text-sky-400">${items.length}問</span>
+            </div>
+            <div class="font-bold text-sm text-slate-100">${cat}</div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-400" style="width:${pct}%"></div>
+              </div>
+              <span class="font-mono text-[10px] text-slate-400">${mastered}/${items.length}</span>
+            </div>
+          `;
+          cardsEl.appendChild(card);
+        });
+      },
+
+      shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      },
+
+      startSession(overrideItems = null, overrideLabel = null) {
+        let pool = overrideItems ? [...overrideItems] : this.getFilteredPool();
+        if (pool.length === 0) {
+          this.toast('該当する問題がありません。カテゴリやフィルタを確認してください。');
+          return;
+        }
+        if (this.state.shuffleQuestions && !overrideItems) {
+          pool = this.shuffle(pool);
+        }
+        if (!overrideItems && this.state.sessionLength > 0) {
+          pool = pool.slice(0, this.state.sessionLength);
+        }
+        this.session = {
+          items: pool,
+          index: 0,
+          score: 0,
+          missedIds: [],
+          answeredCurrent: false,
+          cardRevealed: false,
+          currentOptions: [],
+          label: overrideLabel || (this.state.selectedCat === 'all' ? '全カテゴリ' : this.state.selectedCat === 'review' ? '要復習のみ' : this.state.selectedCat === 'custom' ? '自作問題のみ' : this.state.selectedCat)
+        };
+        this.showView('session');
+        this.renderSessionQuestion();
+      },
+
+      getCurrentQ() {
+        return this.session.items[this.session.index];
+      },
+
+      padNum(n, len = 2) {
+        return String(n).padStart(len, '0');
+      },
+
+      renderSessionQuestion() {
+        const q = this.getCurrentQ();
+        const total = this.session.items.length;
+        const cur = this.session.index + 1;
+
+        this.session.answeredCurrent = false;
+        this.session.cardRevealed = false;
+
+        document.getElementById('ses-mode-badge').textContent = this.state.mode === 'quiz' ? '4択 QUIZ' : '口述 CARD';
+        document.getElementById('ses-counter').textContent = `Q ${this.padNum(cur)} / ${this.padNum(total)}`;
+        document.getElementById('ses-progress').style.width = `${Math.round((cur / total) * 100)}%`;
+
+        document.getElementById('q-id-badge').textContent = typeof q.id === 'number' ? `ID ${this.padNum(q.id, 3)}` : 'CUSTOM';
+        document.getElementById('q-cat-badge').textContent = q.category;
+        document.getElementById('q-tag-badge').textContent = q.tag || '基本';
+        document.getElementById('q-text').textContent = q.q;
+
+        this.updateReviewBtnUI(q.id);
+
+        // Reset explanation area
+        document.getElementById('ses-explain-area').classList.add('hidden');
+        document.getElementById('ses-feedback').classList.add('hidden');
+
+        // Prepare options (with optional shuffle)
+        let opts = q.choices.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        if (this.state.shuffleOptions) {
+          opts = this.shuffle(opts);
+        }
+        this.session.currentOptions = opts;
+
+        if (this.state.mode === 'quiz') {
+          document.getElementById('ses-quiz-area').classList.remove('hidden');
+          document.getElementById('ses-quiz-hint').classList.remove('hidden');
+          document.getElementById('ses-card-prompt').classList.add('hidden');
+          document.getElementById('ses-next-wrap').classList.remove('hidden');
+          document.getElementById('ses-card-rate').classList.add('hidden');
+
+          const area = document.getElementById('ses-quiz-area');
+          area.innerHTML = '';
+          opts.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt w-full text-left p-3.5 sm:p-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-sky-400/70 text-sm text-slate-100 transition flex items-start gap-3 active:scale-[0.99]';
+            btn.onclick = () => this.selectQuizOption(i);
+            btn.innerHTML = `
+              <span class="w-6 h-6 shrink-0 rounded-md bg-slate-950 border border-slate-600 text-slate-300 font-mono text-xs flex items-center justify-center mt-0.5">${i + 1}</span>
+              <span class="leading-relaxed">${opt.text}</span>
+            `;
+            area.appendChild(btn);
+          });
+        } else {
+          document.getElementById('ses-quiz-area').classList.add('hidden');
+          document.getElementById('ses-quiz-hint').classList.add('hidden');
+          document.getElementById('ses-card-prompt').classList.remove('hidden');
+          document.getElementById('ses-next-wrap').classList.add('hidden');
+          document.getElementById('ses-card-rate').classList.remove('hidden');
+        }
+
+        document.getElementById('ses-next-label').textContent = cur === total ? '結果を見る' : '次の問題へ';
+      },
+
+      updateReviewBtnUI(qId) {
+        const flagged = this.state.reviewFlags.includes(qId);
+        const btn = document.getElementById('q-review-btn');
+        btn.className = flagged
+          ? 'px-2.5 py-1 rounded-lg border text-xs font-bold transition flex items-center gap-1.5 bg-amber-500/20 border-amber-500/60 text-amber-300'
+          : 'px-2.5 py-1 rounded-lg border text-xs font-bold transition flex items-center gap-1.5 bg-slate-900 border-slate-600 text-slate-400 hover:text-slate-200';
+        btn.innerHTML = flagged ? '★ 要復習中' : '☆ 要復習';
+      },
+
+      toggleCurrentReview() {
+        this.toggleReviewById(this.getCurrentQ().id);
+        this.updateReviewBtnUI(this.getCurrentQ().id);
+      },
+
+      toggleReviewById(qId) {
+        const idx = this.state.reviewFlags.indexOf(qId);
+        if (idx >= 0) {
+          this.state.reviewFlags.splice(idx, 1);
+          this.toast('要復習マークを解除しました');
+        } else {
+          this.state.reviewFlags.push(qId);
+          this.toast('要復習リストに追加しました');
+        }
+        this.save();
+        this.updateHeader();
+      },
+
+      selectQuizOption(optIdx) {
+        if (this.session.answeredCurrent) return;
+        this.session.answeredCurrent = true;
+
+        const q = this.getCurrentQ();
+        const chosen = this.session.currentOptions[optIdx];
+        const isCorrect = chosen.isCorrect;
+
+        const btns = document.querySelectorAll('.quiz-opt');
+        btns.forEach((btn, i) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-slate-800', 'hover:border-sky-400/70');
+          if (this.session.currentOptions[i].isCorrect) {
+            btn.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-200');
+          } else if (i === optIdx && !isCorrect) {
+            btn.classList.add('bg-red-500/20', 'border-red-500', 'text-red-200');
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+
+        this.state.answered++;
+        if (isCorrect) {
+          this.state.correct++;
+          this.session.score++;
+          if (!this.state.masteredIds.includes(q.id)) this.state.masteredIds.push(q.id);
+        } else {
+          this.session.missedIds.push(q.id);
+          if (!this.state.reviewFlags.includes(q.id)) this.state.reviewFlags.push(q.id);
+          this.updateReviewBtnUI(q.id);
+        }
+        this.save();
+        this.updateHeader();
+
+        const fb = document.getElementById('ses-feedback');
+        fb.classList.remove('hidden');
+        if (isCorrect) {
+          fb.className = 'rounded-xl p-3 text-sm font-bold bg-emerald-500/20 border border-emerald-500/50 text-emerald-300';
+          fb.textContent = '✓ 正解！';
+        } else {
+          fb.className = 'rounded-xl p-3 text-sm font-bold bg-red-500/20 border border-red-500/50 text-red-300';
+          fb.textContent = '✕ 不正解（自動で「要復習」にマークしました）';
+        }
+
+        document.getElementById('exp-correct-text').textContent = q.choices[q.answer];
+        document.getElementById('exp-detail-text').textContent = q.explain;
+        document.getElementById('ses-explain-area').classList.remove('hidden');
+      },
+
+      revealCard() {
+        const q = this.getCurrentQ();
+        this.session.cardRevealed = true;
+        document.getElementById('ses-card-prompt').classList.add('hidden');
+        document.getElementById('exp-correct-text').textContent = q.choices[q.answer];
+        document.getElementById('exp-detail-text').textContent = q.explain;
+        document.getElementById('ses-explain-area').classList.remove('hidden');
+      },
+
+      rateCard(ok) {
+        const q = this.getCurrentQ();
+        this.state.answered++;
+        if (ok) {
+          this.state.correct++;
+          this.session.score++;
+          if (!this.state.masteredIds.includes(q.id)) this.state.masteredIds.push(q.id);
+          const idx = this.state.reviewFlags.indexOf(q.id);
+          if (idx >= 0) this.state.reviewFlags.splice(idx, 1);
+        } else {
+          this.session.missedIds.push(q.id);
+          if (!this.state.reviewFlags.includes(q.id)) this.state.reviewFlags.push(q.id);
+        }
+        this.save();
+        this.updateHeader();
+        this.nextQuestion();
+      },
+
+      nextQuestion() {
+        if (this.session.index + 1 < this.session.items.length) {
+          this.session.index++;
+          this.renderSessionQuestion();
+        } else {
+          this.showResult();
+        }
+      },
+
+      showResult() {
+        const total = this.session.items.length;
+        const score = this.session.score;
+        const rate = Math.round((score / total) * 100);
+        const missedCount = this.session.missedIds.length;
+
+        document.getElementById('res-subtitle').textContent = `${this.session.label} ／ ${this.state.mode === 'quiz' ? '4択クイズモード' : '口述カードモード'}`;
+        document.getElementById('res-score').textContent = `${score}/${total}`;
+        document.getElementById('res-rate').textContent = `${rate}%`;
+        document.getElementById('res-missed').textContent = missedCount;
+
+        const retryBtn = document.getElementById('res-retry-missed-btn');
+        if (missedCount > 0) {
+          retryBtn.classList.remove('hidden');
+        } else {
+          retryBtn.classList.add('hidden');
+        }
+        this.showView('result');
+      },
+
+      retryMissed() {
+        const missedItems = this.allQuestions().filter(q => this.session.missedIds.includes(q.id));
+        if (missedItems.length > 0) {
+          this.startSession(missedItems, '間違えた問題リトライ');
+        }
+      },
+
+      bindKeyboard() {
+        window.addEventListener('keydown', (e) => {
+          if (this.currentView !== 'session') return;
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+          if (this.state.mode === 'quiz') {
+            if (!this.session.answeredCurrent && ['1', '2', '3', '4'].includes(e.key)) {
+              const idx = parseInt(e.key, 10) - 1;
+              if (this.session.currentOptions[idx]) this.selectQuizOption(idx);
+            } else if (this.session.answeredCurrent && e.key === 'Enter') {
+              e.preventDefault();
+              this.nextQuestion();
+            }
+          } else {
+            if (!this.session.cardRevealed && e.code === 'Space') {
+              e.preventDefault();
+              this.revealCard();
+            }
+          }
+        });
+      },
+
+      // ================= BROWSE & SEARCH =================
+      renderBrowse() {
+        const kw = document.getElementById('browse-search').value.trim().toLowerCase();
+        const cat = document.getElementById('browse-cat').value;
+        const st = document.getElementById('browse-status').value;
+
+        let list = this.allQuestions();
+        if (cat !== 'all') list = list.filter(q => q.category === cat);
+        if (st === 'review') list = list.filter(q => this.state.reviewFlags.includes(q.id));
+        if (st === 'custom') list = list.filter(q => typeof q.id === 'string');
+        if (kw) {
+          list = list.filter(q =>
+            q.q.toLowerCase().includes(kw) ||
+            q.explain.toLowerCase().includes(kw) ||
+            (q.tag || '').toLowerCase().includes(kw) ||
+            q.choices.some(c => c.toLowerCase().includes(kw))
+          );
+        }
+
+        document.getElementById('browse-count').textContent = list.length;
+        const container = document.getElementById('browse-list');
+        container.innerHTML = '';
+
+        if (list.length === 0) {
+          container.innerHTML = '<div class="panel rounded-xl p-6 text-center text-xs text-slate-400">一致する問題が見つかりませんでした。</div>';
+          return;
+        }
+
+        list.forEach(q => {
+          const flagged = this.state.reviewFlags.includes(q.id);
+          const idLabel = typeof q.id === 'number' ? `ID ${this.padNum(q.id, 3)}` : 'CUSTOM';
+          const det = document.createElement('details');
+          det.className = 'card rounded-xl overflow-hidden group';
+          det.innerHTML = `
+            <summary class="p-4 cursor-pointer list-none flex items-start justify-between gap-3 hover:bg-slate-800/80 transition">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-900 border border-slate-600 text-slate-300">${idLabel}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">${q.category}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 border border-slate-700">${q.tag || '基本'}</span>
+                  ${flagged ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">★ 要復習</span>' : ''}
+                </div>
+                <div class="text-sm font-bold text-slate-100 leading-snug">${q.q}</div>
+              </div>
+              <span class="text-slate-400 text-xs shrink-0 mt-1 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-700/80 bg-[#0b1120]/70 space-y-2.5 text-xs">
+              <div><span class="font-mono text-emerald-400 font-bold">正解: </span><span class="text-emerald-200 font-bold">${q.choices[q.answer]}</span></div>
+              <div class="text-slate-300 leading-relaxed whitespace-pre-line">${q.explain}</div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button onclick="app.toggleReviewById(${JSON.stringify(q.id)});app.renderBrowse();" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold">${flagged ? '★ 復習解除' : '☆ 要復習に追加'}</button>
+                <button onclick="app.jumpToSingleQuestion(${JSON.stringify(q.id)})" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 font-bold">この問題で演習</button>
+              </div>
+            </div>
+          `;
+          container.appendChild(det);
+        });
+      },
+
+      jumpToSingleQuestion(qId) {
+        const q = this.allQuestions().find(item => item.id === qId);
+        if (q) this.startSession([q], '単問演習');
+      },
+
+      // ================= MANAGE / CUSTOM QUESTIONS =================
+      renderManage() {
+        const list = this.state.customQuestions;
+        document.getElementById('custom-count').textContent = list.length;
+        const el = document.getElementById('custom-list');
+        if (list.length === 0) {
+          el.innerHTML = '<p class="text-slate-500">まだ自作問題は登録されていません。</p>';
+          return;
+        }
+        el.innerHTML = '';
+        list.forEach(q => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-start justify-between gap-3';
+          row.innerHTML = `
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">${q.category}</span>
+                <span class="text-[10px] text-amber-300">${q.tag || '自作'}</span>
+              </div>
+              <div class="text-slate-100 font-medium">${q.q}</div>
+              <div class="text-[11px] text-slate-400">正解: ${q.choices[q.answer]}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="app.editCustom('${q.id}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600">編集</button>
+              <button onclick="app.deleteCustom('${q.id}')" class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40">削除</button>
+            </div>
+          `;
+          el.appendChild(row);
+        });
+      },
+
+      saveCustomQuestion(e) {
+        e.preventDefault();
+        const editId = document.getElementById('cf-edit-id').value;
+        const payload = {
+          id: editId || ('custom_' + Date.now()),
+          category: document.getElementById('cf-cat').value,
+          tag: document.getElementById('cf-tag').value.trim() || '自作',
+          q: document.getElementById('cf-q').value.trim(),
+          choices: [
+            document.getElementById('cf-c0').value.trim(),
+            document.getElementById('cf-c1').value.trim(),
+            document.getElementById('cf-c2').value.trim(),
+            document.getElementById('cf-c3').value.trim()
+          ],
+          answer: parseInt(document.querySelector('input[name="cfCorrect"]:checked').value, 10),
+          explain: document.getElementById('cf-explain').value.trim()
+        };
+
+        if (editId) {
+          const idx = this.state.customQuestions.findIndex(q => q.id === editId);
+          if (idx >= 0) this.state.customQuestions[idx] = payload;
+          this.toast('自作問題を更新しました');
+        } else {
+          this.state.customQuestions.push(payload);
+          this.toast('新しい問題を追加しました');
+        }
+        this.save();
+        this.updateHeader();
+        this.cancelEdit();
+        this.renderManage();
+      },
+
+      editCustom(id) {
+        const q = this.state.customQuestions.find(item => item.id === id);
+        if (!q) return;
+        document.getElementById('cf-edit-id').value = q.id;
+        document.getElementById('cf-cat').value = q.category;
+        document.getElementById('cf-tag').value = q.tag || '';
+        document.getElementById('cf-q').value = q.q;
+        document.getElementById('cf-c0').value = q.choices[0];
+        document.getElementById('cf-c1').value = q.choices[1];
+        document.getElementById('cf-c2').value = q.choices[2];
+        document.getElementById('cf-c3').value = q.choices[3];
+        document.querySelector(`input[name="cfCorrect"][value="${q.answer}"]`).checked = true;
+        document.getElementById('cf-explain').value = q.explain;
+
+        document.getElementById('form-heading').textContent = '自作問題を編集';
+        document.getElementById('cf-submit-btn').textContent = '変更を保存';
+        document.getElementById('form-cancel-edit').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      cancelEdit() {
+        document.getElementById('custom-form').reset();
+        document.getElementById('cf-edit-id').value = '';
+        document.getElementById('form-heading').innerHTML = '<span class="w-1.5 h-4 bg-sky-400 rounded-full"></span>自作問題を追加';
+        document.getElementById('cf-submit-btn').textContent = '問題を保存';
+        document.getElementById('form-cancel-edit').classList.add('hidden');
+      },
+
+      deleteCustom(id) {
+        this.openConfirm('問題を削除', 'この自作問題を削除しますか？', () => {
+          this.state.customQuestions = this.state.customQuestions.filter(q => q.id !== id);
+          this.state.reviewFlags = this.state.reviewFlags.filter(rid => rid !== id);
+          this.state.masteredIds = this.state.masteredIds.filter(mid => mid !== id);
+          this.save();
+          this.updateHeader();
+          this.renderManage();
+          this.toast('削除しました');
+        });
+      },
+
+      exportJSON() {
+        const blob = new Blob([JSON.stringify(this.state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `bell204b_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        this.toast('JSONバックアップを出力しました');
+      },
+
+      importJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            this.state = { ...this.state, ...data };
+            this.save();
+            this.updateHeader();
+            this.renderManage();
+            this.toast('JSONデータをインポートしました');
+          } catch (err) {
+            this.toast('JSONの読み込みに失敗しました');
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      },
+
+      askResetReviews() {
+        this.openConfirm('要復習マークの消去', 'すべての「要復習」マークを解除しますか？（正解率や自作問題は保持されます）', () => {
+          this.state.reviewFlags = [];
+          this.save();
+          this.updateHeader();
+          this.toast('要復習マークをすべて解除しました');
+        });
+      },
+
+      askResetProgress() {
+        this.openConfirm('学習履歴のリセット', '解答数・正解率・習熟マーク・要復習マークをすべて初期化しますか？（自作問題は残ります）', () => {
+          this.state.answered = 0;
+          this.state.correct = 0;
+          this.state.masteredIds = [];
+          this.state.reviewFlags = [];
+          this.save();
+          this.updateHeader();
+          this.toast('学習履歴をリセットしました');
+        });
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 100問収録の簡易検証
+      console.assert(DEFAULT_QUESTIONS.length === 100, `Expected 100 questions, got ${DEFAULT_QUESTIONS.length}`);
+      app.init();
+    });
+  </script>
+</body>
+</html>
